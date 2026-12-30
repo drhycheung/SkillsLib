@@ -190,6 +190,6 @@ Windows commands.
 
 ## Source files
 
-- `.agents/skills/startup-advisor-eduhk/SKILL.md`
-- `.agents/skills/startup-advisor-eduhk/references/lean-canvas-template.md`
+- [SKILL.md](../.agents/skills/startup-advisor-eduhk/SKILL.md)
+- [references/lean-canvas-template.md](../.agents/skills/startup-advisor-eduhk/references/lean-canvas-template.md)
 - Legacy prompt: [`StartupAdvisorEdUHK.prompt.md`](../prompts/StartupAdvisorEdUHK.prompt.md)

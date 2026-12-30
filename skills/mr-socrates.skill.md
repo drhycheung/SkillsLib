@@ -123,5 +123,5 @@ Windows commands.
 
 ## Source files
 
-- `.agents/skills/mr-socrates/SKILL.md`
+- [SKILL.md](../.agents/skills/mr-socrates/SKILL.md)
 - Legacy prompt: [`MrSocrates.prompt.md`](../prompts/MrSocrates.prompt.md)

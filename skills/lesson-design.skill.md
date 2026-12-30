@@ -259,7 +259,7 @@ Windows commands.
 
 ## Source files
 
-- `.agents/skills/lesson-design/SKILL.md`
-- `.agents/skills/lesson-design/references/bloom-levels.md`
-- `.agents/skills/lesson-design/references/lesson-plan-template.md`
+- [SKILL.md](../.agents/skills/lesson-design/SKILL.md)
+- [references/bloom-levels.md](../.agents/skills/lesson-design/references/bloom-levels.md)
+- [references/lesson-plan-template.md](../.agents/skills/lesson-design/references/lesson-plan-template.md)
 - Legacy prompt: [`LessonDesigner.prompt.md`](../prompts/LessonDesigner.prompt.md)
