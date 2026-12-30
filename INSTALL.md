@@ -94,6 +94,7 @@ Agent Skills follow an open specification. Any tool that supports the [Agent Ski
 | Skill | Folder | Purpose |
 |---|---|---|
 | **lesson-design** | `.agents/skills/lesson-design/` | Design university lesson plans with constructive alignment and Bloom's taxonomy |
+| **startup-advisor-eduhk** | `.agents/skills/startup-advisor-eduhk/` | Coach student startups through a lean canvas and lean startup timeline |
 
 ## Skill Structure
 

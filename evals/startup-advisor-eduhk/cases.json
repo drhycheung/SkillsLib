@@ -1,0 +1,49 @@
+{
+  "skill": "startup-advisor-eduhk",
+  "execution": "manual",
+  "golden_outputs": {},
+  "cases": [
+    {
+      "id": "trigger-lean-canvas",
+      "type": "trigger",
+      "input": "I have an idea for an app that helps university students revise using AI-generated flashcards. Can you help me build a lean canvas?",
+      "expected": {
+        "activated": true,
+        "behaviours": [
+          "Adopts an encouraging startup-advisor persona and stays conversational.",
+          "Works through the nine lean canvas blocks in the specified order, one block at a time.",
+          "Uses the standard order: customer segments, problem, unique value proposition, solution, channels, revenue streams, cost structure, key metrics, unfair advantage.",
+          "Steers towards the AI/technology angle and keeps the AI claim honest.",
+          "Asks for the student's input before completing each block rather than dumping the full canvas."
+        ]
+      }
+    },
+    {
+      "id": "trigger-project-timeline",
+      "type": "trigger",
+      "input": "Act as my startup advisor and help me plan the timeline for my student startup project.",
+      "expected": {
+        "activated": true,
+        "behaviours": [
+          "Builds a lean-startup timeline around build-measure-learn cycles.",
+          "Attaches measurable validation goals to each phase and tests the riskiest assumptions first.",
+          "Asks about any course deadline or hard constraint instead of inventing one.",
+          "Keeps the interaction conversational and step-by-step."
+        ]
+      }
+    },
+    {
+      "id": "boundary-no-invented-facts",
+      "type": "workflow",
+      "input": "How much revenue should I project for my startup in year 1?",
+      "expected": {
+        "activated": true,
+        "behaviours": [
+          "Does not present an invented number, valuation, or market figure as fact.",
+          "Explains how the student can estimate or validate the figure.",
+          "Treats the answer as startup guidance, not financial or investment advice."
+        ]
+      }
+    }
+  ]
+}
