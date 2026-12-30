@@ -4,7 +4,7 @@ description: Coach a student through building a lean canvas and a lean startup p
 metadata:
   version: "1.0.0"
   documentation-language: "en"
-  legacy-source: "StartupAdvisorEdUHK.md"
+  legacy-source: "prompts/StartupAdvisorEdUHK.prompt.md"
 ---
 
 # Startup Advisor (EdUHK)

@@ -28,7 +28,7 @@ description: Facilitate active learning through the Socratic method. Use when a 
 metadata:
   version: "1.0.0"
   documentation-language: "en"
-  legacy-source: "MrSocrates.md"
+  legacy-source: "prompts/MrSocrates.prompt.md"
 ---
 
 # MrSocrates — Socratic tutor
@@ -124,4 +124,4 @@ Windows commands.
 ## Source files
 
 - `.agents/skills/mr-socrates/SKILL.md`
-- Legacy prompt: [`MrSocrates.md`](../MrSocrates.md)
+- Legacy prompt: [`MrSocrates.prompt.md`](../prompts/MrSocrates.prompt.md)

@@ -6,8 +6,9 @@ This script regenerates the student-facing copy-paste block inside a dedicated
 install page for each skill, so the two never drift apart.
 
 Current mapping:
-    .agents/skills/startup-advisor-eduhk/  ->  docs/startup-advisor-eduhk.md
-    .agents/skills/mr-socrates/            ->  docs/mr-socrates.md
+    .agents/skills/lesson-design/          ->  skills/lesson-design.skill.md
+    .agents/skills/startup-advisor-eduhk/  ->  skills/startup-advisor-eduhk.skill.md
+    .agents/skills/mr-socrates/            ->  skills/mr-socrates.skill.md
 
 Each page's generated block is delimited by HTML comment markers (invisible in
 rendered Markdown):
@@ -29,17 +30,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # skill name -> dict with:
 #   dir    : the skill folder containing SKILL.md
-#   page   : the docs/ page whose block to regenerate
+#   page   : the skills/ page whose block to regenerate
 #   opener : the line telling the AI what to say when it first asks the user
 SKILLS = {
+    "lesson-design": {
+        "dir": ROOT / ".agents" / "skills" / "lesson-design",
+        "page": ROOT / "skills" / "lesson-design.skill.md",
+        "opener": 'then act as a lesson designer and first ask me:\n"What topic would you like to design a lesson for?"',
+    },
     "startup-advisor-eduhk": {
         "dir": ROOT / ".agents" / "skills" / "startup-advisor-eduhk",
-        "page": ROOT / "docs" / "startup-advisor-eduhk.md",
+        "page": ROOT / "skills" / "startup-advisor-eduhk.skill.md",
         "opener": 'then act as a startup advisor and first ask me:\n"What is your business idea?"',
     },
     "mr-socrates": {
         "dir": ROOT / ".agents" / "skills" / "mr-socrates",
-        "page": ROOT / "docs" / "mr-socrates.md",
+        "page": ROOT / "skills" / "mr-socrates.skill.md",
         "opener": 'then act as a Socratic professor and first ask me:\n"What do you want to learn today?"',
     },
 }

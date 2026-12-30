@@ -8,13 +8,14 @@ consistent. Follow these rules when editing this repo.
 The real skill files live under `.agents/skills/<skill>/`. These files are the
 **single source of truth**.
 
-Each skill that offers a "copy-paste install" has its own page under `docs/`.
+Each skill that offers a "copy-paste install" has its own page under `skills/`.
 That page contains a generated block — **do not hand-edit it**. Pages follow the
-pattern `docs/<skill-name>.md` (e.g. `docs/startup-advisor-eduhk.md`,
-`docs/mr-socrates.md`).
+pattern `skills/<skill-name>.skill.md` (e.g. `skills/lesson-design.skill.md`,
+`skills/startup-advisor-eduhk.skill.md`, `skills/mr-socrates.skill.md`).
 
 `README.md` is the overview only: it links to the install pages and to the skill
-folders. It does not embed any skill content.
+folders. It does not embed any skill content. The legacy Poe/Gemini/ChatGPT
+prompts live under `prompts/` as `*.prompt.md`.
 
 ### After editing a skill, re-sync its install page
 
@@ -34,7 +35,7 @@ everything inside them:
 
 ## What the script does
 
-`scripts/sync_install_pages.py` maps each skill to its `docs/` page (see the
+`scripts/sync_install_pages.py` maps each skill to its `skills/` page (see the
 `SKILLS` dict), discovers the skill's `SKILL.md` and any `references/*` files
 automatically, rebuilds the copy-paste block, and writes it back between the
 markers. It is idempotent (running it twice produces no change). If a marker
@@ -45,7 +46,7 @@ pair is missing, the script exits with an error.
 When another skill needs the same treatment:
 
 1. Add its mapping to the `SKILLS` dict in `scripts/sync_install_pages.py`.
-2. Create a `docs/<skill-name>.md` page with the marker pair
+2. Create a `skills/<skill-name>.skill.md` page with the marker pair
    `<!-- SKILL:<skill-name>:START -->` / `<!-- SKILL:<skill-name>:END -->`.
 3. Run `python3 scripts/sync_install_pages.py` to fill the block.
 4. Link the page from the `Available Skills` table in `README.md`.

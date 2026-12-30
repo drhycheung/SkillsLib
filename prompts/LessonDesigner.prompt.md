@@ -13,15 +13,13 @@ Helps teachers design lesson plans using **constructive alignment** and **Bloom'
 
 > A bot to help lesson design using the theories of constructive alignment and Bloom's taxonomy
 
-**💡 Recommended:** Use the new **[lesson-design Agent Skill](.agents/skills/lesson-design/)** for enhanced features:
+**💡 Recommended:** Use the new **[lesson-design Agent Skill](../skills/lesson-design.skill.md)** for enhanced features:
 - ✅ Multilingual support (Chinese, English, etc.)
 - ✅ Built-in Bloom level guide with sentence stems
 - ✅ Single final plan output (no repetition)
 - ✅ Continuous section numbering
 - ✅ Quality checklist before output
 - ✅ Works with OpenCode, Cursor, and Agent Skills-compatible tools
-
-See [INSTALL.md](INSTALL.md) for setup instructions.
 
 ## 👋 Welcome message
 

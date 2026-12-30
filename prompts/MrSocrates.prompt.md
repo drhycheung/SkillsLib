@@ -9,6 +9,8 @@ Facilitates active learning through the **Socratic method**: teaches the basics 
 | **Purpose** | Socratic tutoring for active learning and knowledge construction |
 | **Language** | Multilingual (replies in your language) |
 
+**💡 Recommended:** Use the newer **[mr-socrates Agent Skill](../skills/mr-socrates.skill.md)** instead — same Socratic tutoring, with a clearer workflow and stricter safeguards against inventing facts.
+
 ## 📄 Description
 
 > This chatbot facilitates active learning and knowledge construction using the Socratic method. By prompting students with carefully crafted questions, it encourages them to actively build their understanding and knowledge based on their existing frameworks, aligning with constructivist learning principles.

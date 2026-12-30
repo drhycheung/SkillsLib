@@ -113,9 +113,9 @@ Notes:
 
 | Skill | Folder | Purpose | Copy-paste page |
 |---|---|---|---|
-| **lesson-design** | `.agents/skills/lesson-design/` | Design university lesson plans with constructive alignment and Bloom's taxonomy | — |
-| **startup-advisor-eduhk** | `.agents/skills/startup-advisor-eduhk/` | Coach student startups through a lean canvas and lean startup timeline | [docs/startup-advisor-eduhk.md](docs/startup-advisor-eduhk.md) |
-| **mr-socrates** | `.agents/skills/mr-socrates/` | Socratic tutoring for active learning | [docs/mr-socrates.md](docs/mr-socrates.md) |
+| **lesson-design** | `.agents/skills/lesson-design/` | Design university lesson plans with constructive alignment and Bloom's taxonomy | [skills/lesson-design.skill.md](skills/lesson-design.skill.md) |
+| **startup-advisor-eduhk** | `.agents/skills/startup-advisor-eduhk/` | Coach student startups through a lean canvas and lean startup timeline | [skills/startup-advisor-eduhk.skill.md](skills/startup-advisor-eduhk.skill.md) |
+| **mr-socrates** | `.agents/skills/mr-socrates/` | Socratic tutoring for active learning | [skills/mr-socrates.skill.md](skills/mr-socrates.skill.md) |
 
 ## Verifying the install
 
@@ -124,8 +124,8 @@ ls -la .agents/skills/<skill-name>/
 ```
 
 Replace `<skill-name>` with the skill's folder name, for example
-`startup-advisor-eduhk` or `mr-socrates`. You should see its `SKILL.md` file
-(and a `references/` folder where applicable).
+`startup-advisor-eduhk`, `mr-socrates`, or `lesson-design`. You should see its
+`SKILL.md` file (and a `references/` folder where applicable).
 
 The `SKILL.md` file contains YAML frontmatter (name, description, version),
 usage instructions, a step-by-step workflow, a quality checklist, and boundaries.

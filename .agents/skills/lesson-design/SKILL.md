@@ -4,7 +4,7 @@ description: Designs university lesson plans using constructive alignment and Bl
 metadata:
   version: "1.0.0"
   documentation-language: "en"
-  legacy-source: "LessonDesigner.md"
+  legacy-source: "prompts/LessonDesigner.prompt.md"
 ---
 
 # Lesson Design

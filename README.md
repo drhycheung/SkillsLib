@@ -4,8 +4,8 @@ A collection of education-oriented AI chatbot prompts and Agent Skills by Dr Che
 
 ## What's here
 
-- **Agent Skills** — structured, reusable skills in `.agents/skills/` that work with AI coding assistants (OpenCode, Cursor, Antigravity, and other Agent Skills-compatible tools).
-- **Legacy chatbot prompts** — the original standalone prompts (`*.md`) for Poe, Gemini, ChatGPT, and similar bots.
+- **Agent Skills** — structured, reusable skills in `.agents/skills/` that work with AI coding assistants (OpenCode, Cursor, Antigravity, and other Agent Skills-compatible tools). Each has an install page in [`skills/`](skills/).
+- **Legacy chatbot prompts** — the original standalone prompts in [`prompts/`](prompts/) for Poe, Gemini, ChatGPT, and similar bots.
 
 ## How to install a skill
 
@@ -18,8 +18,8 @@ files yourself.
 | **1. Copy & paste** (default) | Everyone, any device | Paste one block. The assistant installs the skill for you, or follows the rules directly if it cannot write files. |
 | **2. Install the files** (optional) | Anyone who wants to place the files themselves | Copy the skill folder into a project — see [INSTALL.md](INSTALL.md). |
 
-Each skill's copy-paste block is on its own page, linked from the
-[Available Skills](#available-skills) table below.
+Each skill's copy-paste block is on its own page in [`skills/`](skills/), linked
+from the [Available Skills](#available-skills) table below.
 
 ## How to trigger a skill
 
@@ -38,44 +38,50 @@ A skill only works **after** it is installed (see above).
 
 ## ✨ Available Skills
 
-| Skill | Purpose | Language | Files | Copy-paste |
+| Skill | Purpose | Language | Files | Install page |
 |---|---|---|---|---|
-| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | Multilingual | [`.agents/skills/lesson-design/`](.agents/skills/lesson-design/) | — |
-| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | Multilingual | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) | [📋 install page](docs/startup-advisor-eduhk.md) |
-| 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [`.agents/skills/mr-socrates/`](.agents/skills/mr-socrates/) | [📋 install page](docs/mr-socrates.md) |
+| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | Multilingual | [`.agents/skills/lesson-design/`](.agents/skills/lesson-design/) | [📋 install page](skills/lesson-design.skill.md) |
+| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | Multilingual | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) | [📋 install page](skills/startup-advisor-eduhk.skill.md) |
+| 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [`.agents/skills/mr-socrates/`](.agents/skills/mr-socrates/) | [📋 install page](skills/mr-socrates.skill.md) |
 
 ---
 
 ## 💬 Legacy chatbot prompts (Poe / Gemini / ChatGPT)
 
-The original bots. To use them, copy the prompt from any file into a custom bot on your platform of choice. Each file contains the bot's description, welcome message, and full prompt.
+The original bots in [`prompts/`](prompts/). To use them, copy the prompt from
+any file into a custom bot on your platform of choice. Each file contains the
+bot's description, welcome message, and full prompt.
+
+> **Language note:** the legacy Poe bots below are mostly English-only as
+> originally published. Their Agent Skill counterparts (above) reply in the
+> language you use.
 
 ### 🧑‍🏫 Teaching design & assessment
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
-| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | English | [LessonDesigner.md](LessonDesigner.md) |
-| ❓ TestGen | ILO-aligned test question generation (MCQ + long questions) | English | [TestGen.md](TestGen.md) |
+| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | English | [prompts/LessonDesigner.prompt.md](prompts/LessonDesigner.prompt.md) |
+| ❓ TestGen | ILO-aligned test question generation (MCQ + long questions) | English | [prompts/TestGen.prompt.md](prompts/TestGen.prompt.md) |
 
 ### ✅ Marking & feedback
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
-| 💬 FeedbackHelper | Generating student feedback from draft marking comments | English | [FeedbackHelper.md](FeedbackHelper.md) |
+| 💬 FeedbackHelper | Generating student feedback from draft marking comments | English | [prompts/FeedbackHelper.prompt.md](prompts/FeedbackHelper.prompt.md) |
 
 ### 🎓 Tutoring & coaching
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
-| 🎮 LetsLearn | Adaptive learning quiz game with hints and feedback | English | [LetsLearn.md](LetsLearn.md) |
-| 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [MrSocrates.md](MrSocrates.md) |
-| 🇯🇵 NihongoABC | Japanese translation and learning tutor | EN/中文 → 日本語 | [NihongoABC.md](NihongoABC.md) |
-| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [StartupAdvisorEdUHK.md](StartupAdvisorEdUHK.md) |
+| 🎮 LetsLearn | Adaptive learning quiz game with hints and feedback | English | [prompts/LetsLearn.prompt.md](prompts/LetsLearn.prompt.md) |
+| 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [prompts/MrSocrates.prompt.md](prompts/MrSocrates.prompt.md) |
+| 🇯🇵 NihongoABC | Japanese translation and learning tutor | EN/中文 → 日本語 | [prompts/NihongoABC.prompt.md](prompts/NihongoABC.prompt.md) |
+| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [prompts/StartupAdvisorEdUHK.prompt.md](prompts/StartupAdvisorEdUHK.prompt.md) |
 
 ### 🧘 Reflection & wellbeing
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
-| 🪷 BigBuddha | Life advice through a Buddha persona | 中文 | [BigBuddha.md](BigBuddha.md) |
-| 📊 SWOTReflect_zh | SWOT analysis of work journals, with improvement suggestions | 中文 | [SWOTReflect_zh.md](SWOTReflect_zh.md) |
-| ☯️ YangmingBot | Life advice through a Wang Yangming persona | 中文 | [YangmingBot.md](YangmingBot.md) |
+| 🪷 BigBuddha | Life advice through a Buddha persona | 中文 | [prompts/BigBuddha.prompt.md](prompts/BigBuddha.prompt.md) |
+| 📊 SWOTReflect_zh | SWOT analysis of work journals, with improvement suggestions | 中文 | [prompts/SWOTReflect_zh.prompt.md](prompts/SWOTReflect_zh.prompt.md) |
+| ☯️ YangmingBot | Life advice through a Wang Yangming persona | 中文 | [prompts/YangmingBot.prompt.md](prompts/YangmingBot.prompt.md) |

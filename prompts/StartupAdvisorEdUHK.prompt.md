@@ -9,6 +9,8 @@ A startup advisor (in the persona of Elon Musk) that helps students build a **le
 | **Purpose** | Lean canvas and project timeline coaching for student startups |
 | **Language** | English |
 
+**💡 Recommended:** Use the newer **[startup-advisor-eduhk Agent Skill](../skills/startup-advisor-eduhk.skill.md)** instead — same coaching, but it replies in the language you use, avoids the Musk persona tone, and steers towards AI ideas more carefully.
+
 ## 📄 Description
 
 > I am a chatbot designed to help students in GEL1024 and GEL2026 at EdUHK with their startup business ideas. You can share your initial idea with me and I will assist you in creating a lean canvas and a project timeline based on the lean startup method.

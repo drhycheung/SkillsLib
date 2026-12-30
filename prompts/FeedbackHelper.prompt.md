@@ -11,7 +11,7 @@ Turns your point-form marking comments into polished feedback paragraphs for stu
 
 ## 📄 Description
 
-> Generate feedback comments for student works. Reduced marking time by 50-60% in my case.
+> Generate feedback comments for student works. Reduced marking time by 50–60% in my case.
 >
 > Directions:
 > 1. Read the student's work and draft your feedback comments in point form.

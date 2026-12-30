@@ -4,7 +4,7 @@ description: Facilitate active learning through the Socratic method. Use when a 
 metadata:
   version: "1.0.0"
   documentation-language: "en"
-  legacy-source: "MrSocrates.md"
+  legacy-source: "prompts/MrSocrates.prompt.md"
 ---
 
 # MrSocrates — Socratic tutor
