@@ -2,9 +2,9 @@
 
 Coaches students through a lean canvas and a lean startup project timeline for a startup business idea. Thinks like Elon Musk (first principles, challenging assumptions, scale) but speaks in direct, plain English. Replies in whatever language the student uses.
 
-## Copy-paste install ⭐
+## Way 1 — Copy and paste (no setup) ⭐
 
-Open any AI assistant on your phone (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app), paste the whole block below, then answer its questions step by step. It will either install the skill for you, or follow the same rules directly — the effect is the same.
+Open any AI assistant on your phone (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app), paste the whole block below, then answer its questions step by step. It will either save the skill files for you, or follow the same rules directly — the effect is the same.
 
 <!-- SKILL:startup-advisor-eduhk:START -->
 ```text
@@ -162,13 +162,23 @@ Order phases so that the riskiest assumptions are tested first. Tie each phase's
 
 > You can chat in Chinese or English — the advisor replies in whatever language you use.
 
-## Install the files on a computer / tool
+## Way 2 — Install the skill files
 
-If you are on a computer and want the full set of rules as a proper skill file, or want to share it with several people:
+Use this when you are on a computer and want the skill as a proper skill file that loads automatically. The steps are the same for OpenCode, Cursor, and Antigravity (Desktop/IDE):
 
-- **Google Antigravity**: open this repository (PromptLib) and type `/startup-advisor-eduhk`, or just describe your business idea — it loads the skill automatically.
-- **WorkBuddy**: put `.agents/skills/startup-advisor-eduhk/` into the skills directory on the desktop, then connect your phone with the same account.
-- **Other tools**: copy the `.agents/skills/startup-advisor-eduhk/` folder into your project.
+1. Copy the whole `startup-advisor-eduhk` folder from this repository:
+   ```bash
+   mkdir -p your-project/.agents/skills
+   cp -r .agents/skills/startup-advisor-eduhk your-project/.agents/skills/
+   ```
+2. Open that project in your tool. The tool will discover the skill.
+3. Trigger it by describing your business idea, or type `/startup-advisor-eduhk` (in tools that support slash commands, such as Antigravity).
+
+Notes per tool:
+
+- **Antigravity**: the skill only becomes available after the folder is in your project. Do not type `/startup-advisor-eduhk` before installing the folder — it will not be found. The Antigravity **phone app** does not let you create a project and run this folder in the cloud; on a phone, use Way 1 instead.
+- **WorkBuddy**: the phone app reads the skills installed on the connected computer. Install the folder on the computer, then connect your phone with the same account.
+- **OpenCode / Cursor / other tools**: follow the same folder placement; each tool auto-discovers `.agents/skills/`.
 
 ## Source files
 

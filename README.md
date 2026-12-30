@@ -2,82 +2,53 @@
 
 A collection of education-oriented AI chatbot prompts and Agent Skills by [@drhycheung](https://poe.com/profile/drhycheung).
 
-## 🤖 Agent Skills (recommended)
+## What's here
 
-Agent Skills are structured, reusable prompts that work with AI coding assistants like [OpenCode](https://opencode.ai), [Cursor](https://cursor.sh), and other Agent Skills-compatible tools.
+- **Agent Skills** — structured, reusable skills in `.agents/skills/` that work with AI coding assistants (OpenCode, Cursor, Antigravity, and other Agent Skills-compatible tools).
+- **Legacy chatbot prompts** — the original standalone prompts (`*.md`) for Poe, Gemini, ChatGPT, and similar bots.
 
-### ✨ Available Skills
+## How to use a skill
 
-| Skill | Purpose | Language | Agent Skill |
-|---|---|---|---|
-| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | Multilingual | [`.agents/skills/lesson-design/`](.agents/skills/lesson-design/) |
-| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) · [copy-paste install](docs/startup-advisor-eduhk.md) |
+Two ways, depending on what you have:
 
----
-
-### 📦 Installation
-
-If you are a student who just wants to use a skill without any setup, each skill has its own "copy-paste install" page — you paste one block into any AI assistant and it starts working. For `startup-advisor-eduhk`, see [`docs/startup-advisor-eduhk.md`](docs/startup-advisor-eduhk.md).
-
-**Option 1: Clone the repository**
-```bash
-git clone https://github.com/drhycheung/PromptLib.git
-cd PromptLib
-# Agent Skills in .agents/skills/ are ready to use
-```
-
-**Option 2: Copy specific skills**
-Copy the `.agents/skills/lesson-design/` folder to your project:
-```bash
-mkdir -p your-project/.agents/skills
-cp -r PromptLib/.agents/skills/lesson-design your-project/.agents/skills/
-```
-
-**Option 3: Submodule (for teams)**
-```bash
-git submodule add https://github.com/drhycheung/PromptLib.git skills/PromptLib
-ln -s skills/PromptLib/.agents/skills/lesson-design .agents/skills/lesson-design
-```
-
-See [INSTALL.md](INSTALL.md) for detailed installation instructions.
-
-### 🔗 Legacy & Source Documents
-
-Each Agent Skill has a corresponding legacy prompt file. Both versions work — the Agent Skill adds structured error handling, language adaptation, and quality checks.
-
-| Agent Skill | Legacy Prompt | Notes |
+| Way | Who it's for | What you do |
 |---|---|---|
-| [`lesson-design`](.agents/skills/lesson-design/) | [LessonDesigner.md](LessonDesigner.md) | Agent Skill adds Chinese language support, Bloom level guide, single-output enforcement, continuous numbering |
-| [`startup-advisor-eduhk`](.agents/skills/startup-advisor-eduhk/) | [StartupAdvisorEdUHK.md](StartupAdvisorEdUHK.md) | Agent Skill adds a reusable lean canvas + build–measure–learn timeline template, persona/quality-check guardrails, honest-AI guidance |
+| **1. Copy & paste** | Students, anyone on a phone | Open any AI assistant and paste one block — no files, no setup. |
+| **2. Install the files** | Anyone on a computer | Copy a skill folder into your project so the tool loads it automatically. |
+
+**Way 1 — Copy & paste (no setup):** each skill has its own page with a ready-to-paste block. See the [Available Skills](#-available-skills) table for the link.
+
+**Way 2 — Install the files:** see [INSTALL.md](INSTALL.md) for step-by-step instructions.
 
 ---
 
-## 💬 Legacy Chatbot Prompts (Poe / Gemini / ChatGPT)
+## ✨ Available Skills
 
-These bots were originally built on Poe. Since Poe has reduced the number of free daily credits, they are now being migrated to Gemini.
+| Skill | Purpose | Language | Files | Copy-paste |
+|---|---|---|---|---|
+| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | Multilingual | [`.agents/skills/lesson-design/`](.agents/skills/lesson-design/) | — |
+| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) | [📋 install page](docs/startup-advisor-eduhk.md) |
 
-To use them, copy the prompt from any file into a custom bot on Poe, ChatGPT, Gemini, or your platform of choice. Each file contains the bot's description, welcome message, and full prompt (typos and grammar lightly corrected), so feel free to copy and adapt them for your own chatbots.
+---
 
-## 🧑‍🏫 Teaching design & assessment
+## 💬 Legacy chatbot prompts (Poe / Gemini / ChatGPT)
 
-For teachers preparing lessons and tests.
+The original bots. To use them, copy the prompt from any file into a custom bot on your platform of choice. Each file contains the bot's description, welcome message, and full prompt.
+
+### 🧑‍🏫 Teaching design & assessment
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
 | 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | English | [LessonDesigner.md](LessonDesigner.md) |
 | ❓ TestGen | ILO-aligned test question generation (MCQ + long questions) | English | [TestGen.md](TestGen.md) |
 
-## ✅ Marking & feedback
-
-For speeding up feedback on student work.
+### ✅ Marking & feedback
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
 | 💬 FeedbackHelper | Generating student feedback from draft marking comments | English | [FeedbackHelper.md](FeedbackHelper.md) |
 
-## 🎓 Tutoring & coaching
-
-For students to learn, practise, and build projects.
+### 🎓 Tutoring & coaching
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
@@ -86,9 +57,7 @@ For students to learn, practise, and build projects.
 | 🇯🇵 NihongoABC | Japanese translation and learning tutor | EN/中文 → 日本語 | [NihongoABC.md](NihongoABC.md) |
 | 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [StartupAdvisorEdUHK.md](StartupAdvisorEdUHK.md) |
 
-## 🧘 Reflection & wellbeing
-
-For personal reflection and life advice.
+### 🧘 Reflection & wellbeing
 
 | Bot | Purpose | Language | File |
 |---|---|---|---|
