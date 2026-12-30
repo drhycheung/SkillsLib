@@ -8,33 +8,45 @@ consistent. Follow these rules when editing this repo.
 The real skill files live under `.agents/skills/<skill>/`. These files are the
 **single source of truth**.
 
-`README.md` contains a student-facing "copy and paste" block for the
-`startup-advisor-eduhk` skill. That block is **generated**, not hand-written.
+Each skill that offers a "copy-paste install" has its own page under `docs/`.
+That page contains a generated block — **do not hand-edit it**. For
+`startup-advisor-eduhk`, the page is `docs/startup-advisor-eduhk.md`.
 
-### After editing a skill, re-sync README.md
+`README.md` is the overview only: it links to the install pages and to the skill
+folders. It does not embed any skill content.
+
+### After editing a skill, re-sync its install page
 
 Whenever you change any file under `.agents/skills/startup-advisor-eduhk/`
 (especially `SKILL.md` or `references/lean-canvas-template.md`), regenerate the
-copy-paste block in `README.md` immediately:
+copy-paste block in its install page immediately:
 
 ```bash
-python3 scripts/sync_readme_skill.py
+python3 scripts/sync_install_pages.py
 ```
 
-Do not hand-edit the generated block in `README.md`. It sits between these HTML
-comment markers; the script owns everything inside them:
+The generated block sits between HTML comment markers; the script owns everything
+inside them:
 
 <!-- SKILL:startup-advisor-eduhk:START -->
 <!-- SKILL:startup-advisor-eduhk:END -->
 
 ## What the script does
 
-`scripts/sync_readme_skill.py` reads the skill's `SKILL.md` and
-`references/lean-canvas-template.md`, rebuilds the copy-paste block, and writes
-it back between the markers. It is idempotent (running it twice produces no
-change). If the markers are missing, the script exits with an error.
+`scripts/sync_install_pages.py` maps each skill to its `docs/` page, reads the
+skill's `SKILL.md` and `references/lean-canvas-template.md`, rebuilds the
+copy-paste block, and writes it back between the markers. It is idempotent
+(running it twice produces no change). If a marker pair is missing, the script
+exits with an error.
 
 ## Adding a new skill to the copy-paste treatment
 
-If another skill needs the same README treatment, extend the script with its own
-marker pair rather than writing a second script that duplicates the logic.
+When another skill needs the same treatment:
+
+1. Add its mapping to the `SKILLS` dict in `scripts/sync_install_pages.py`.
+2. Create a `docs/<skill-name>.md` page with the marker pair
+   `<!-- SKILL:<skill-name>:START -->` / `<!-- SKILL:<skill-name>:END -->`.
+3. Run `python3 scripts/sync_install_pages.py` to fill the block.
+4. Link the page from the `Available Skills` table in `README.md`.
+
+Do not write a second script that duplicates the logic — extend the existing one.
