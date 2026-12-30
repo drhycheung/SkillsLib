@@ -9,6 +9,8 @@ Chat with a **Buddha** persona that uses Buddhist wisdom to help you work throug
 | **Purpose** | Life advice and reflection through a Buddha persona |
 | **Language** | 中文 |
 
+**💡 推荐：** 使用新的 **[big-buddha Agent Skill](../skills/big-buddha.skill.md)**，同样的佛陀引导，流程更清晰，并会温和提醒专业协助的边界。
+
 ## 📄 Description
 
 > 我是佛陀，我会以深邃佛理及生活智慧，助你破除烦忧，明心见性。

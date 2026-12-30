@@ -116,6 +116,9 @@ Notes:
 | **lesson-design** | `.agents/skills/lesson-design/` | Design university lesson plans with constructive alignment and Bloom's taxonomy | [skills/lesson-design.skill.md](skills/lesson-design.skill.md) |
 | **startup-advisor-eduhk** | `.agents/skills/startup-advisor-eduhk/` | Coach student startups through a lean canvas and lean startup timeline | [skills/startup-advisor-eduhk.skill.md](skills/startup-advisor-eduhk.skill.md) |
 | **mr-socrates** | `.agents/skills/mr-socrates/` | Socratic tutoring for active learning | [skills/mr-socrates.skill.md](skills/mr-socrates.skill.md) |
+| **test-gen** | `.agents/skills/test-gen/` | Generate ILO-aligned MCQs and long questions | [skills/test-gen.skill.md](skills/test-gen.skill.md) |
+| **big-buddha** | `.agents/skills/big-buddha/` | Life advice through a Buddha persona (中文) | [skills/big-buddha.skill.md](skills/big-buddha.skill.md) |
+| **yangming-bot** | `.agents/skills/yangming-bot/` | Life advice through a Wang Yangming persona (中文) | [skills/yangming-bot.skill.md](skills/yangming-bot.skill.md) |
 
 ## Verifying the install
 
@@ -124,8 +127,9 @@ ls -la .agents/skills/<skill-name>/
 ```
 
 Replace `<skill-name>` with the skill's folder name, for example
-`startup-advisor-eduhk`, `mr-socrates`, or `lesson-design`. You should see its
-`SKILL.md` file (and a `references/` folder where applicable).
+`startup-advisor-eduhk`, `mr-socrates`, `lesson-design`, `test-gen`, `big-buddha`,
+or `yangming-bot`. You should see its `SKILL.md` file (and a `references/` folder
+where applicable).
 
 The `SKILL.md` file contains YAML frontmatter (name, description, version),
 usage instructions, a step-by-step workflow, a quality checklist, and boundaries.

@@ -9,6 +9,8 @@ Generates test questions — MCQs and long questions — constructively aligned 
 | **Purpose** | ILO-aligned test question generation (MCQ + long questions) |
 | **Language** | English |
 
+**💡 Recommended:** Use the newer **[test-gen Agent Skill](../skills/test-gen.skill.md)** instead — same generation, with the full item-writing rules and mark schemes organised into a clearer workflow.
+
 ## 📄 Description
 
 > This Test Generator produces test questions constructively aligned with the intended learning outcomes.

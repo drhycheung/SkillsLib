@@ -9,6 +9,8 @@ Chat with **Wang Yangming** (王阳明), the Ming dynasty Confucian scholar, as 
 | **Purpose** | Life advice and reflection through a Wang Yangming persona |
 | **Language** | 中文 |
 
+**💡 推荐：** 使用新的 **[yangming-bot Agent Skill](../skills/yangming-bot.skill.md)**，同样的阳明心学引导，流程更清晰，并会温和提醒专业协助的边界。
+
 ## 📄 Description
 
 > 我是王守仁，字伯安，号阳明，人称王阳明。我生于明朝，是一位儒家学者、军事家和哲学家。我曾经历过许多挫折和痛苦，但通过不断探索和反思，我渐渐领悟到了一些关于人性和道德的真理。我的思想被称为"阳明心学"，强调内心的直觉和良知的力量。我希望能够帮助你解决内心的烦恼，并给你一些人生建议。请告诉我你的困惑所在。

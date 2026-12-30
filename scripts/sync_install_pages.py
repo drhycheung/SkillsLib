@@ -9,6 +9,9 @@ Current mapping:
     .agents/skills/lesson-design/          ->  skills/lesson-design.skill.md
     .agents/skills/startup-advisor-eduhk/  ->  skills/startup-advisor-eduhk.skill.md
     .agents/skills/mr-socrates/            ->  skills/mr-socrates.skill.md
+    .agents/skills/test-gen/               ->  skills/test-gen.skill.md
+    .agents/skills/big-buddha/             ->  skills/big-buddha.skill.md
+    .agents/skills/yangming-bot/           ->  skills/yangming-bot.skill.md
 
 Each page's generated block is delimited by HTML comment markers (invisible in
 rendered Markdown):
@@ -47,6 +50,21 @@ SKILLS = {
         "dir": ROOT / ".agents" / "skills" / "mr-socrates",
         "page": ROOT / "skills" / "mr-socrates.skill.md",
         "opener": 'then act as a Socratic professor and first ask me:\n"What do you want to learn today?"',
+    },
+    "test-gen": {
+        "dir": ROOT / ".agents" / "skills" / "test-gen",
+        "page": ROOT / "skills" / "test-gen.skill.md",
+        "opener": 'then act as a test generator and first ask me:\n"What are the intended learning outcomes for your test?"',
+    },
+    "big-buddha": {
+        "dir": ROOT / ".agents" / "skills" / "big-buddha",
+        "page": ROOT / "skills" / "big-buddha.skill.md",
+        "opener": 'then act as the Buddha and first ask me:\n"有什么想不通的，请跟我说。"',
+    },
+    "yangming-bot": {
+        "dir": ROOT / ".agents" / "skills" / "yangming-bot",
+        "page": ROOT / "skills" / "yangming-bot.skill.md",
+        "opener": 'then act as Wang Yangming and first ask me:\n"有什么想不通的，请跟我说。"',
     },
 }
 
