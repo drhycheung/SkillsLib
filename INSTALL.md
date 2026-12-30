@@ -1,15 +1,23 @@
 # 📦 Installing an Agent Skill from SkillsLib
 
 This is **Method 2** — the manual route: you place the skill files yourself, instead
-of letting the assistant install them in Method 1. Most people don't need this.
-See the [available skills table](#available-skills) below for each skill's
-copy-paste page.
+of letting the agent install them in Method 1. Most people don't need this.
 
 ## What you need to know first
 
 A **skill** is just a folder containing a `SKILL.md` file (and sometimes a
-`references/` folder). Put that folder into your project, and your AI tool finds
-it automatically.
+`references/` folder). Put that folder somewhere your AI tool looks, and the tool
+finds it automatically.
+
+A skill can live in **one of two places**:
+
+- **Project-level** — inside a `.agents/skills/` folder in one of your projects.
+  This is the route the steps below use by default. It travels with the project
+  (e.g. when you share or clone a repo), so a whole team gets the same skills.
+- **User-level (global)** — inside a `~/.agents/skills/` folder in your home
+  directory. This makes the skill available in *every* project on this machine,
+  with no project folder needed. See
+  [Step 2](#step-2---choose-project-level-or-global).
 
 This repository stores its skills under `.agents/skills/<skill-name>/`.
 
@@ -43,18 +51,26 @@ git clone https://github.com/drhycheung/SkillsLib.git
 
 This creates a `SkillsLib/` folder with the same contents.
 
-## Step 2 — Put the skill folder into your project
+## Step 2 — Choose project-level or global
 
-The goal is the same on every system: copy the skill folder so that
-`your-project/.agents/skills/startup-advisor-eduhk/` exists.
+The goal is to place the skill folder where your tool will find it. There are two
+ways, and you only need **one**.
 
-### Option A — Drag and drop (every system)
+> **`your-project` is just a placeholder**, not a folder you have to create
+> specially — it means whatever directory you open in your AI tool.
+
+### Option A — Project-level (default, travels with the repo)
+
+Put the skill into a project so it is committed alongside that project and shared
+with anyone who clones it.
+
+**A1. Drag and drop (every system)**
 
 In your file manager, drag the skill folder (e.g. `startup-advisor-eduhk`) into
 your project's `.agents/skills/` folder. Create the `.agents/skills/` folder
 first if it does not exist.
 
-### Option B — Command line
+**A2. Command line**
 
 The commands differ between systems:
 
@@ -75,50 +91,74 @@ Copy-Item -Recurse "SkillsLib\.agents\skills\startup-advisor-eduhk" "your-projec
 If you used **Option A — Download ZIP**, replace `SkillsLib/` with the unzipped
 folder name (e.g. `SkillsLib-main/`).
 
+### Option B — Global (this machine only, no project needed)
+
+Put the skill in your home directory so it works in every project on this
+machine. The folder is `~/.agents/skills/` (that is a hidden folder, `.agents`,
+right inside your home directory).
+
+**macOS / Linux:**
+
+```bash
+mkdir -p ~/.agents/skills
+cp -r SkillsLib/.agents/skills/startup-advisor-eduhk ~/.agents/skills/
+```
+
+**Windows (PowerShell):**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
+Copy-Item -Recurse "SkillsLib\.agents\skills\startup-advisor-eduhk" "$HOME\.agents\skills\"
+```
+
+> **Note on tool-specific global folders:** most agents read `~/.agents/skills/`,
+> but some also have their own home-directory folder. Claude Code uses
+> `~/.claude/skills/`; WorkBuddy uses `~/.workbuddy/skills/`. If you use one of
+> those, copy into its folder instead (or into both). See the table in
+> [Tool differences](#tool-differences) for the exact per-tool paths.
+
 ## Step 3 — Open the project and trigger the skill
 
-1. Open `your-project` in your AI tool.
+1. Open your project (for project-level installs) — or any project (for global
+   installs) — in your AI tool.
 2. Trigger the skill by **describing your task** in your own words, or by
    **calling it by name** using your tool's syntax (table below).
 
-A skill is usable **only after** its folder is in the project — this is the same
-for every tool.
+A skill is usable **only after** its folder is in a place the tool reads — this
+is the same for every tool.
 
 ## Tool differences
 
-The folder format is identical across tools. Only two things differ: **which
-directory the tool reads**, and **how you call a skill by name**.
+The folder format is identical across tools. Three things differ: **where the
+project-level folder lives**, **where the user-level (global) folder lives**, and
+**how you call a skill by name**.
 
-| Tool | Project-level folder it reads | Call by name |
-|---|---|---|
-| **Antigravity** | `.agents/skills/` | `/name` |
-| **Cursor (Grok Build)** | `.agents/skills/` or `.cursor/skills/` | `/name` |
-| **OpenCode** | `.opencode/skills/` (also reads `.agents/skills/`) | `@name` |
-| **Claude Code** | `.claude/skills/` | `/name` |
-| **OpenAI Codex** | `.agents/skills/` | `$name` |
-| **WorkBuddy** | `.workbuddy/skills/` (desktop) | skills panel + natural language |
+| Tool | Project-level folder | User-level (global) folder | Call by name |
+|---|---|---|---|
+| **Antigravity** | `.agents/skills/` | `~/.gemini/config/skills/` | `/name` |
+| **Cursor (Grok Build)** | `.agents/skills/` or `.cursor/skills/` | `~/.agents/skills/` or `~/.cursor/skills/` | `/name` |
+| **OpenCode** | `.opencode/skills/` (also reads `.agents/skills/`) | `~/.agents/skills/` (also `~/.config/opencode/skills/`) | `@name` |
+| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` | `/name` |
+| **OpenAI Codex** | `.agents/skills/` | `~/.agents/skills/` | `$name` |
+| **WorkBuddy** | `.workbuddy/skills/` (desktop) | `~/.workbuddy/skills/` | skills panel + natural language |
 
 Notes:
 
+- **Project-level vs global** — the project-level folder travels with the repo
+  and is shared with anyone who clones it; the global folder is personal to your
+  machine and not committed anywhere. Most tools read both, and the project-level
+  copy wins if the same skill name appears in both places.
+- **Shared folder** — many agents also read `~/.agents/skills/` (global) and
+  `.agents/skills/` (project), so copying there once often covers several tools.
 - **Antigravity phone/web app** — you cannot place a folder into a project from
   the phone. Use the copy-paste page instead.
 - **WorkBuddy phone app** — reads the skills installed on the connected computer:
   install on the desktop, then connect the phone with the same account.
 - **Not listed** — any tool that follows the
   [Agent Skills specification](https://agentskills.io/clients) can read these
-  folders; place the folder in `.agents/skills/<skill-name>/` and check that
-  tool's docs for its trigger syntax.
-
-## Available skills
-
-| Skill | Folder | Purpose | Copy-paste page |
-|---|---|---|---|
-| **lesson-design** | `.agents/skills/lesson-design/` | Design university lesson plans with constructive alignment and Bloom's taxonomy | [skills/lesson-design.skill.md](skills/lesson-design.skill.md) |
-| **startup-advisor-eduhk** | `.agents/skills/startup-advisor-eduhk/` | Coach student startups through a lean canvas and lean startup timeline | [skills/startup-advisor-eduhk.skill.md](skills/startup-advisor-eduhk.skill.md) |
-| **mr-socrates** | `.agents/skills/mr-socrates/` | Socratic tutoring for active learning | [skills/mr-socrates.skill.md](skills/mr-socrates.skill.md) |
-| **test-gen** | `.agents/skills/test-gen/` | Generate ILO-aligned MCQs and long questions | [skills/test-gen.skill.md](skills/test-gen.skill.md) |
-| **big-buddha** | `.agents/skills/big-buddha/` | Life advice through a Buddha persona (中文) | [skills/big-buddha.skill.md](skills/big-buddha.skill.md) |
-| **yangming-bot** | `.agents/skills/yangming-bot/` | Life advice through a Wang Yangming persona (中文) | [skills/yangming-bot.skill.md](skills/yangming-bot.skill.md) |
+  folders; place the folder in `.agents/skills/<skill-name>/` or
+  `~/.agents/skills/<skill-name>/` and check that tool's docs for its trigger
+  syntax.
 
 ## Verifying the install
 
@@ -126,10 +166,8 @@ Notes:
 ls -la .agents/skills/<skill-name>/
 ```
 
-Replace `<skill-name>` with the skill's folder name, for example
-`startup-advisor-eduhk`, `mr-socrates`, `lesson-design`, `test-gen`, `big-buddha`,
-or `yangming-bot`. You should see its `SKILL.md` file (and a `references/` folder
-where applicable).
+Replace `<skill-name>` with the name of the skill's folder. You should see its
+`SKILL.md` file (and a `references/` folder where applicable).
 
 The `SKILL.md` file contains YAML frontmatter (name, description, version),
 usage instructions, a step-by-step workflow, a quality checklist, and boundaries.
@@ -138,15 +176,17 @@ usage instructions, a step-by-step workflow, a quality checklist, and boundaries
 
 ### Skill not loading
 
-- Ensure `.agents/skills/` is in your project root.
+- Ensure the folder is in a location your tool reads: `.agents/skills/` in the
+  project root (project-level), or `~/.agents/skills/` in your home directory
+  (global). See the [Tool differences](#tool-differences) table.
 - Check `SKILL.md` has valid YAML frontmatter between `---` markers.
 - Confirm the skill name matches the folder name.
 
 ### Wrong language output
 
-Most skills reply in the language you use. For example, `lesson-design` writes a
-Chinese plan when you request in Chinese, and an English plan when you request in
-English.
+Most skills reply in the language you use. For example, the lesson-design skill
+writes a Chinese plan when you request in Chinese, and an English plan when you
+request in English.
 
 ### Output doesn't match the template
 

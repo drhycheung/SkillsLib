@@ -14,8 +14,9 @@ pattern `skills/<skill-name>.skill.md` (e.g. `skills/lesson-design.skill.md`,
 `skills/startup-advisor-eduhk.skill.md`, `skills/mr-socrates.skill.md`).
 
 `README.md` is the overview only: it links to the install pages and to the skill
-folders. It does not embed any skill content. The legacy Poe/Gemini/ChatGPT
-prompts live under `prompts/` as `*.prompt.md`.
+folders. It does not embed any skill content. The legacy LLM-chatbot prompts
+(Poe, Gemini, ChatGPT, Doubao, Qwen, and similar) live under `prompts/` as
+`*.prompt.md`.
 
 ### After editing a skill, re-sync its install page
 

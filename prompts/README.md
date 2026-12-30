@@ -1,4 +1,4 @@
-# 💬 Legacy chatbot prompts (Poe / Gemini / ChatGPT)
+# 💬 Legacy chatbot prompts (Poe / Gemini / ChatGPT / Doubao / Qwen)
 
 The original bots. To use them, copy the prompt from any file into a custom bot
 on your platform of choice. Each file contains the bot's description, welcome

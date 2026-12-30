@@ -13,7 +13,7 @@ An **adaptive learning** quiz game: name a topic and level, then answer question
 
 > Version 20230505
 >
-> This is a chatbot for adaptive learning, based on ChatGPT. It is quite primitive at the moment but it might inspire those interested in personalized learning with AI. Feel free to copy the prompt to improve it in your own custom chatbots.
+> This is a chatbot for adaptive learning, built on an LLM such as ChatGPT. It is quite primitive at the moment but it might inspire those interested in personalized learning with AI. Feel free to copy the prompt to improve it in your own custom chatbots.
 
 ## 👋 Welcome message
 

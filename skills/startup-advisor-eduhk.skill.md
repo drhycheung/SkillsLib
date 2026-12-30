@@ -2,9 +2,9 @@
 
 Coaches students through a lean canvas and a lean startup project timeline for a startup business idea. Thinks like Elon Musk (first principles, challenging assumptions, scale) but speaks in direct, plain English. Replies in whatever language the student uses.
 
-## Method 1 — Copy and paste, let the assistant install it ⭐
+## Method 1 — Copy and paste, let the agent install it ⭐
 
-Open any AI assistant (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app) — on a phone **or** a computer. Paste the whole block below. The assistant **installs the skill for you** — it writes the `SKILL.md` and `references/` files into the right folder. If the assistant cannot write files, it follows the same rules directly, so the result is identical. Then answer its questions step by step.
+Open any AI agent (Codex, Claude Code, WorkBuddy, Doubao Work, Antigravity, OpenCode, Muse, and similar) — on a phone **or** a computer. Paste the whole block below. The agent **installs the skill for you** — it writes the `SKILL.md` and `references/` files into the right folder. If the agent cannot write files, it follows the same rules directly, so the result is identical. Then answer its questions step by step.
 
 <!-- SKILL:startup-advisor-eduhk:START -->
 ```text
@@ -165,7 +165,7 @@ Order phases so that the riskiest assumptions are tested first. Tie each phase's
 ## Method 2 — Install the files yourself (optional)
 
 Use this only if you want to place the skill files yourself, instead of letting
-the assistant do it in Method 1. The end result is the same.
+the agent do it in Method 1. The end result is the same.
 If you do want it:
 
 1. **Get the repository** onto your computer. Easiest for every system: open
