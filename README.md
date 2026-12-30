@@ -66,40 +66,5 @@ categories are omitted.
 
 ## 💬 Legacy chatbot prompts (Poe / Gemini / ChatGPT)
 
-The original bots in [`prompts/`](prompts/). To use them, copy the prompt from
-any file into a custom bot on your platform of choice. Each file contains the
-bot's description, welcome message, and full prompt.
-
-> **Language note:** the legacy Poe bots below are mostly English-only as
-> originally published. Their Agent Skill counterparts (above) reply in the
-> language you use.
-
-### 🧑‍🏫 Teaching design & assessment
-
-| Bot | Purpose | Language | File |
-|---|---|---|---|
-| 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | English | [prompts/LessonDesigner.prompt.md](prompts/LessonDesigner.prompt.md) |
-| ❓ TestGen | ILO-aligned test question generation (MCQ + long questions) | English | [prompts/TestGen.prompt.md](prompts/TestGen.prompt.md) |
-
-### ✅ Marking & feedback
-
-| Bot | Purpose | Language | File |
-|---|---|---|---|
-| 💬 FeedbackHelper | Generating student feedback from draft marking comments | English | [prompts/FeedbackHelper.prompt.md](prompts/FeedbackHelper.prompt.md) |
-
-### 🎓 Tutoring & coaching
-
-| Bot | Purpose | Language | File |
-|---|---|---|---|
-| 🎮 LetsLearn | Adaptive learning quiz game with hints and feedback | English | [prompts/LetsLearn.prompt.md](prompts/LetsLearn.prompt.md) |
-| 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [prompts/MrSocrates.prompt.md](prompts/MrSocrates.prompt.md) |
-| 🇯🇵 NihongoABC | Japanese translation and learning tutor | EN/中文 → 日本語 | [prompts/NihongoABC.prompt.md](prompts/NihongoABC.prompt.md) |
-| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [prompts/StartupAdvisorEdUHK.prompt.md](prompts/StartupAdvisorEdUHK.prompt.md) |
-
-### 🧘 Reflection & wellbeing
-
-| Bot | Purpose | Language | File |
-|---|---|---|---|
-| 🪷 BigBuddha | Life advice through a Buddha persona | 中文 | [prompts/BigBuddha.prompt.md](prompts/BigBuddha.prompt.md) |
-| 📊 SWOTReflect_zh | SWOT analysis of work journals, with improvement suggestions | 中文 | [prompts/SWOTReflect_zh.prompt.md](prompts/SWOTReflect_zh.prompt.md) |
-| ☯️ YangmingBot | Life advice through a Wang Yangming persona | 中文 | [prompts/YangmingBot.prompt.md](prompts/YangmingBot.prompt.md) |
+The original standalone prompts now live in [`prompts/`](prompts/) — see the
+[legacy prompts index](prompts/README.md) for the full list, grouped by category.
