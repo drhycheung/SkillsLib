@@ -61,6 +61,9 @@ Once the folder is in your project, open the project in your tool and either:
 - describe your task in your own words, and the tool loads the matching skill; or
 - type `/skill-name` (in tools that support slash commands, e.g. Antigravity).
 
+The skill is usable **only after** its folder is in the project — regardless of
+the tool. Typing `/skill-name` before installing the folder will not find it.
+
 ## Tool-specific notes
 
 ### OpenCode
@@ -83,10 +86,9 @@ relevant request.
 
 ### Antigravity (Google)
 
-Antigravity reads `.agents/skills/` from the workspace you open. The skill is
-available **only after** the folder is in your project — the `/skill-name` slash
-command will not find it before then. On the phone app, use the copy-paste page
-for a skill instead (the phone app does not let you drop a folder into a project).
+Antigravity reads `.agents/skills/` from the workspace you open. As with the
+other tools, the skill is available only after the folder is in the project.
+On the phone app, use the copy-paste page for a skill instead.
 
 ### WorkBuddy
 

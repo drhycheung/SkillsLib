@@ -164,21 +164,26 @@ Order phases so that the riskiest assumptions are tested first. Tie each phase's
 
 ## Way 2 — Install the skill files
 
-Use this when you are on a computer and want the skill as a proper skill file that loads automatically. The steps are the same for OpenCode, Cursor, and Antigravity (Desktop/IDE):
+Use this when you are on a computer and want the skill as a proper skill file that loads automatically.
 
 1. Copy the whole `startup-advisor-eduhk` folder from this repository:
    ```bash
    mkdir -p your-project/.agents/skills
    cp -r .agents/skills/startup-advisor-eduhk your-project/.agents/skills/
    ```
-2. Open that project in your tool. The tool will discover the skill.
-3. Trigger it by describing your business idea, or type `/startup-advisor-eduhk` (in tools that support slash commands, such as Antigravity).
+2. Open that project in your tool. The tool discovers the skill folder.
+3. Trigger it by describing your business idea, or type `/startup-advisor-eduhk` (in tools that support slash commands).
 
-Notes per tool:
+Rules that apply to every AI agent:
 
-- **Antigravity**: the skill only becomes available after the folder is in your project. Do not type `/startup-advisor-eduhk` before installing the folder — it will not be found. The Antigravity **phone app** does not let you create a project and run this folder in the cloud; on a phone, use Way 1 instead.
+- The skill is usable **only after** its folder is in the project. Typing `/skill-name` before installing the folder will not find it.
+- Phone apps do not let you place a folder in a project and run it there. On a phone, use Way 1 instead.
+
+Differences per tool:
+
+- **Antigravity**: the Desktop/IDE reads `.agents/skills/` from the workspace you open, and turns each skill into a `/skill-name` command.
 - **WorkBuddy**: the phone app reads the skills installed on the connected computer. Install the folder on the computer, then connect your phone with the same account.
-- **OpenCode / Cursor / other tools**: follow the same folder placement; each tool auto-discovers `.agents/skills/`.
+- **OpenCode / Cursor / other tools**: follow the same folder placement; each auto-discovers `.agents/skills/`.
 
 ## Source files
 
