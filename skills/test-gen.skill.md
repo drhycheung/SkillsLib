@@ -92,14 +92,12 @@ Apply these item-writing rules to every MCQ:
 
 After all MCQs are written, list them a second time with only the question, the choices and the correct answer — no numbering, bullets, or extra blank lines — so the teacher can paste them directly into a Word document. Use a layout like:
 
-```text
-What is 1+2?
-3
-4
-5
-6
-Answer: A
-```
+    What is 1+2?
+    3
+    4
+    5
+    6
+    Answer: A
 
 ### 2. Long questions (LQ)
 
