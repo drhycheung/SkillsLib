@@ -2,9 +2,9 @@
 
 Coaches students through a lean canvas and a lean startup project timeline for a startup business idea. Thinks like Elon Musk (first principles, challenging assumptions, scale) but speaks in direct, plain English. Replies in whatever language the student uses.
 
-## Way 1 — Copy and paste (easiest, any device) ⭐
+## Method 1 — Copy and paste, let the assistant install it ⭐
 
-Open any AI assistant (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app) — on a phone **or** a computer. Paste the whole block below, then answer its questions step by step. It will either save the skill files for you, or follow the same rules directly — the effect is the same.
+Open any AI assistant (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app) — on a phone **or** a computer. Paste the whole block below. The assistant **installs the skill for you** — it writes the `SKILL.md` and `references/` files into the right folder. If the assistant cannot write files, it follows the same rules directly, so the result is identical. Then answer its questions step by step.
 
 <!-- SKILL:startup-advisor-eduhk:START -->
 ```text
@@ -162,10 +162,10 @@ Order phases so that the riskiest assumptions are tested first. Tie each phase's
 
 > You can chat in Chinese or English — the advisor replies in whatever language you use.
 
-## Way 2 — Install the skill files (optional)
+## Method 2 — Install the files yourself (optional)
 
-Use this only if you want the skill as a proper folder that your tool loads
-automatically. You don't need this to use the skill — Way 1 already works.
+Use this only if you want to place the skill files yourself, instead of letting
+the assistant do it in Method 1. The end result is the same.
 If you do want it:
 
 1. **Get the repository** onto your computer. Easiest for every system: open
@@ -183,7 +183,7 @@ If you do want it:
 Two rules are the same everywhere:
 
 - The skill is usable **only after** its folder is in the project.
-- Phone apps do not let you place a folder in a project. On a phone, use Way 1 instead.
+- Phone apps do not let you place a folder in a project. On a phone, use Method 1 instead.
 
 See the [installation guide](../INSTALL.md) for the full per-tool table and the
 Windows commands.
