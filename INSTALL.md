@@ -115,14 +115,17 @@ Notes:
 |---|---|---|---|
 | **lesson-design** | `.agents/skills/lesson-design/` | Design university lesson plans with constructive alignment and Bloom's taxonomy | — |
 | **startup-advisor-eduhk** | `.agents/skills/startup-advisor-eduhk/` | Coach student startups through a lean canvas and lean startup timeline | [docs/startup-advisor-eduhk.md](docs/startup-advisor-eduhk.md) |
+| **mr-socrates** | `.agents/skills/mr-socrates/` | Socratic tutoring for active learning | [docs/mr-socrates.md](docs/mr-socrates.md) |
 
 ## Verifying the install
 
 ```bash
-ls -la .agents/skills/startup-advisor-eduhk/
-# SKILL.md
-# references/
+ls -la .agents/skills/<skill-name>/
 ```
+
+Replace `<skill-name>` with the skill's folder name, for example
+`startup-advisor-eduhk` or `mr-socrates`. You should see its `SKILL.md` file
+(and a `references/` folder where applicable).
 
 The `SKILL.md` file contains YAML frontmatter (name, description, version),
 usage instructions, a step-by-step workflow, a quality checklist, and boundaries.

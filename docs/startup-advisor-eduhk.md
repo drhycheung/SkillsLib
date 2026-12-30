@@ -11,8 +11,8 @@ Open any AI assistant (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app
 Please install the following skill and start using it right away.
 
 [What to do] Save the files below exactly as written:
-1. Filename SKILL.md (main file)
-2. Filename references/lean-canvas-template.md (template)
+1. Filename SKILL.md
+2. Filename references/lean-canvas-template.md
 Save them into your skills directory — for example, WorkBuddy uses
 .workbuddy/skills/startup-advisor-eduhk/, and OpenCode / Cursor / Antigravity use
 .agents/skills/startup-advisor-eduhk/.
@@ -21,7 +21,7 @@ If you cannot write files, memorise and strictly follow all the rules in
 
 When done, reply "Ready", then act as a startup advisor and first ask me:
 "What is your business idea?"
-========== File 1: SKILL.md ==========
+========== File SKILL.md ==========
 
 ---
 name: startup-advisor-eduhk
@@ -126,7 +126,7 @@ Before presenting the canvas or timeline, confirm:
 - the timeline follows build–measure–learn cycles with measurable, riskiest-first validation goals;
 - the response is conversational and awaits the student's input rather than dumping the full plan at once.
 
-========== File 2: references/lean-canvas-template.md ==========
+========== File references/lean-canvas-template.md ==========
 
 # Lean Canvas Template
 

@@ -1,13 +1,13 @@
 # 📚 PromptLib
 
-A collection of education-oriented AI chatbot prompts and Agent Skills by [@drhycheung](https://poe.com/profile/drhycheung).
+A collection of education-oriented AI chatbot prompts and Agent Skills by Dr Cheung.
 
 ## What's here
 
 - **Agent Skills** — structured, reusable skills in `.agents/skills/` that work with AI coding assistants (OpenCode, Cursor, Antigravity, and other Agent Skills-compatible tools).
 - **Legacy chatbot prompts** — the original standalone prompts (`*.md`) for Poe, Gemini, ChatGPT, and similar bots.
 
-## How to use a skill
+## How to install a skill
 
 Two methods. **Method 1 is the default — you paste one block and let the assistant
 install the skill for you.** Method 2 is the manual route: you place the skill
@@ -16,12 +16,23 @@ files yourself.
 | Method | Who it's for | What you do |
 |---|---|---|
 | **1. Copy & paste** (default) | Everyone, any device | Paste one block. The assistant installs the skill for you, or follows the rules directly if it cannot write files. |
-| **2. Install the files** (optional) | Anyone who wants to place the files themselves | Copy the skill folder into a project so the tool loads it automatically. |
+| **2. Install the files** (optional) | Anyone who wants to place the files themselves | Copy the skill folder into a project — see [INSTALL.md](INSTALL.md). |
 
-**Method 1 — Copy & paste:** each skill has its own page with a ready-to-paste block.
-See the [Available Skills](#available-skills) table below for the link.
+Each skill's copy-paste block is on its own page, linked from the
+[Available Skills](#available-skills) table below.
 
-**Method 2 — Install the files:** see [INSTALL.md](INSTALL.md) for step-by-step instructions.
+## How to trigger a skill
+
+Once a skill is installed, trigger it either way:
+
+- **In your own words** — describe your task naturally (for example, "help me
+  build a lean canvas for my app idea"). The assistant picks the right skill
+  automatically.
+- **By name** — call it with your tool's syntax: `/name` in Antigravity, Cursor,
+  or Claude Code; `@name` in OpenCode; `$name` in OpenAI Codex; or the skills
+  panel in the WorkBuddy app.
+
+A skill only works **after** it is installed (see above).
 
 ---
 
@@ -30,7 +41,8 @@ See the [Available Skills](#available-skills) table below for the link.
 | Skill | Purpose | Language | Files | Copy-paste |
 |---|---|---|---|---|
 | 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | Multilingual | [`.agents/skills/lesson-design/`](.agents/skills/lesson-design/) | — |
-| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | English | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) | [📋 install page](docs/startup-advisor-eduhk.md) |
+| 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | Multilingual | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) | [📋 install page](docs/startup-advisor-eduhk.md) |
+| 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [`.agents/skills/mr-socrates/`](.agents/skills/mr-socrates/) | [📋 install page](docs/mr-socrates.md) |
 
 ---
 

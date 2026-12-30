@@ -7,6 +7,7 @@ install page for each skill, so the two never drift apart.
 
 Current mapping:
     .agents/skills/startup-advisor-eduhk/  ->  docs/startup-advisor-eduhk.md
+    .agents/skills/mr-socrates/            ->  docs/mr-socrates.md
 
 Each page's generated block is delimited by HTML comment markers (invisible in
 rendered Markdown):
@@ -27,14 +28,19 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # skill name -> dict with:
-#   dir  : the skill folder containing SKILL.md
-#   page : the docs/ page whose block to regenerate
-#   opener: one line telling the AI what to say when it first asks the user
+#   dir    : the skill folder containing SKILL.md
+#   page   : the docs/ page whose block to regenerate
+#   opener : the line telling the AI what to say when it first asks the user
 SKILLS = {
     "startup-advisor-eduhk": {
         "dir": ROOT / ".agents" / "skills" / "startup-advisor-eduhk",
         "page": ROOT / "docs" / "startup-advisor-eduhk.md",
         "opener": 'then act as a startup advisor and first ask me:\n"What is your business idea?"',
+    },
+    "mr-socrates": {
+        "dir": ROOT / ".agents" / "skills" / "mr-socrates",
+        "page": ROOT / "docs" / "mr-socrates.md",
+        "opener": 'then act as a Socratic professor and first ask me:\n"What do you want to learn today?"',
     },
 }
 
@@ -46,39 +52,61 @@ def _markers(skill: str) -> tuple[str, str]:
     )
 
 
+def _skill_files(skill_dir: pathlib.Path) -> list[str]:
+    """Return the skill's files as relative paths, SKILL.md first."""
+    files = []
+    for p in sorted(skill_dir.rglob("*")):
+        if p.is_file() and p.name != ".DS_Store":
+            files.append(p.relative_to(skill_dir).as_posix())
+    files.sort(key=lambda f: (f != "SKILL.md", f))
+    return files
+
+
 def build_header(skill: str) -> str:
+    cfg = SKILLS[skill]
+    files = _skill_files(cfg["dir"])
+
+    numbered = "\n".join(
+        f"{i}. Filename {name}" for i, name in enumerate(files, start=1)
+    )
+
+    plural = (len(files) != 1)
+    noun = "files" if plural else "file"
+    save = "Save them" if plural else "Save it"
+
     return (
         "Please install the following skill and start using it right away.\n"
         "\n"
-        "[What to do] Save the files below exactly as written:\n"
-        "1. Filename SKILL.md (main file)\n"
-        "2. Filename references/lean-canvas-template.md (template)\n"
-        f"Save them into your skills directory — for example, WorkBuddy uses\n"
+        f"[What to do] Save the {noun} below exactly as written:\n"
+        f"{numbered}\n"
+        f"{save} into your skills directory — for example, WorkBuddy uses\n"
         f".workbuddy/skills/{skill}/, and OpenCode / Cursor / Antigravity use\n"
         f".agents/skills/{skill}/.\n"
         "If you cannot write files, memorise and strictly follow all the rules in\n"
         "\"SKILL.md\" below instead — the effect is the same.\n"
         "\n"
-        f'When done, reply "Ready", {SKILLS[skill]["opener"]}\n'
+        f'When done, reply "Ready", {cfg["opener"]}\n'
         "\n"
     )
 
 
-def build_block(skill: str, skill_dir: pathlib.Path) -> str:
-    skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8").rstrip("\n")
-    template_md = (skill_dir / "references" / "lean-canvas-template.md").read_text(encoding="utf-8").rstrip("\n")
+def build_block(skill: str) -> str:
+    cfg = SKILLS[skill]
+    files = _skill_files(cfg["dir"])
 
     lines = [
         "```text",
         build_header(skill).rstrip("\n"),
-        "========== File 1: SKILL.md ==========",
-        "",
-        skill_md,
-        "",
-        "========== File 2: references/lean-canvas-template.md ==========",
-        "",
-        template_md,
-        "",
+    ]
+    for name in files:
+        content = (cfg["dir"] / name).read_text(encoding="utf-8").rstrip("\n")
+        lines += [
+            f"========== File {name} ==========",
+            "",
+            content,
+            "",
+        ]
+    lines += [
         "========== End ==========",
         "```",
     ]
@@ -106,8 +134,7 @@ def _update_page(page: pathlib.Path, skill: str, block: str) -> None:
 
 def main() -> None:
     for skill, cfg in SKILLS.items():
-        block = build_block(skill, cfg["dir"])
-        _update_page(cfg["page"], skill, block)
+        _update_page(cfg["page"], skill, build_block(skill))
 
 
 if __name__ == "__main__":
