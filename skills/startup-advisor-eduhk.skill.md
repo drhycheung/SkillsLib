@@ -14,9 +14,9 @@ Please install the following skill and start using it right away.
 1. Filename SKILL.md
 2. Filename references/lean-canvas-template.md
 Save them into your global (user-level) skills directory so it is available
-in every project — for example, ~/.agents/skills/startup-advisor-eduhk/ (Codex,
-Cursor, OpenCode, Antigravity), ~/.claude/skills/startup-advisor-eduhk/ (Claude Code),
-or ~/.workbuddy/skills/startup-advisor-eduhk/ (WorkBuddy).
+in every project — for example, ~/.agents/skills/startup-advisor-eduhk/ (Codex, Cursor,
+OpenCode), ~/.claude/skills/startup-advisor-eduhk/ (Claude Code), or
+~/.workbuddy/skills/startup-advisor-eduhk/ (WorkBuddy).
 To keep it to one project only instead, save under that project's
 .agents/skills/startup-advisor-eduhk/ folder.
 If you cannot write files, memorise and strictly follow all the rules in

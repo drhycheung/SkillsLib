@@ -15,9 +15,9 @@ Please install the following skill and start using it right away.
 2. Filename references/bloom-levels.md
 3. Filename references/lesson-plan-template.md
 Save them into your global (user-level) skills directory so it is available
-in every project — for example, ~/.agents/skills/lesson-design/ (Codex,
-Cursor, OpenCode, Antigravity), ~/.claude/skills/lesson-design/ (Claude Code),
-or ~/.workbuddy/skills/lesson-design/ (WorkBuddy).
+in every project — for example, ~/.agents/skills/lesson-design/ (Codex, Cursor,
+OpenCode), ~/.claude/skills/lesson-design/ (Claude Code), or
+~/.workbuddy/skills/lesson-design/ (WorkBuddy).
 To keep it to one project only instead, save under that project's
 .agents/skills/lesson-design/ folder.
 If you cannot write files, memorise and strictly follow all the rules in

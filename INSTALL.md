@@ -161,7 +161,14 @@ Notes:
 
 ## Verifying the install
 
+Check the folder is in a place your tool reads. Global installs (the default)
+live in your home directory; project-level installs live inside the project.
+
 ```bash
+# Global install (default)
+ls -la ~/.agents/skills/<skill-name>/
+
+# Project-level install
 ls -la .agents/skills/<skill-name>/
 ```
 
@@ -175,9 +182,9 @@ usage instructions, a step-by-step workflow, a quality checklist, and boundaries
 
 ### Skill not loading
 
-- Ensure the folder is in a location your tool reads: `.agents/skills/` in the
-  project root (project-level), or `~/.agents/skills/` in your home directory
-  (global). See the [Tool differences](#tool-differences) table.
+- Ensure the folder is in a location your tool reads: `~/.agents/skills/` in your
+  home directory (global, default), or `.agents/skills/` in the project root
+  (project-level). See the [Tool differences](#tool-differences) table.
 - Check `SKILL.md` has valid YAML frontmatter between `---` markers.
 - Confirm the skill name matches the folder name.
 

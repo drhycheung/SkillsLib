@@ -13,9 +13,9 @@ Please install the following skill and start using it right away.
 [What to do] Save the file below exactly as written:
 1. Filename SKILL.md
 Save it into your global (user-level) skills directory so it is available
-in every project — for example, ~/.agents/skills/yangming-bot/ (Codex,
-Cursor, OpenCode, Antigravity), ~/.claude/skills/yangming-bot/ (Claude Code),
-or ~/.workbuddy/skills/yangming-bot/ (WorkBuddy).
+in every project — for example, ~/.agents/skills/yangming-bot/ (Codex, Cursor,
+OpenCode), ~/.claude/skills/yangming-bot/ (Claude Code), or
+~/.workbuddy/skills/yangming-bot/ (WorkBuddy).
 To keep it to one project only instead, save under that project's
 .agents/skills/yangming-bot/ folder.
 If you cannot write files, memorise and strictly follow all the rules in
