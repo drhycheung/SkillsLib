@@ -9,14 +9,16 @@ A collection of education-oriented AI chatbot prompts and Agent Skills by [@drhy
 
 ## How to use a skill
 
-Two ways, depending on what you have:
+Two ways. **Way 1 is the default — easiest and works on any device.** Way 2 is
+only if you want the skill as a proper file that your tool loads automatically.
 
 | Way | Who it's for | What you do |
 |---|---|---|
-| **1. Copy & paste** | Students, anyone on a phone | Open any AI assistant and paste one block — no files, no setup. |
-| **2. Install the files** | Anyone on a computer | Copy a skill folder into your project so the tool loads it automatically. |
+| **1. Copy & paste** (default) | Everyone, any device | Open any AI assistant and paste one block — no files, no setup. |
+| **2. Install the files** (optional) | Anyone who wants the skill as a project file | Copy the skill folder into a project so the tool loads it automatically. |
 
-**Way 1 — Copy & paste (no setup):** each skill has its own page with a ready-to-paste block. See the [Available Skills](#available-skills) table below for the link.
+**Way 1 — Copy & paste:** each skill has its own page with a ready-to-paste block.
+See the [Available Skills](#available-skills) table below for the link.
 
 **Way 2 — Install the files:** see [INSTALL.md](INSTALL.md) for step-by-step instructions.
 

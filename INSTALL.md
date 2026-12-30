@@ -1,9 +1,10 @@
 # 📦 Installing an Agent Skill from PromptLib
 
-This is **Way 2** — installing a skill as a folder so your AI assistant loads it
-automatically. If you are on a phone or just want to try a skill without any
-setup, use the **copy-paste** page for that skill instead (see the
-[available skills table](#available-skills) below).
+This is **Way 2** — the optional route of installing a skill as a folder so your
+AI assistant loads it automatically. Most people don't need this: **Way 1**
+(copy-paste, easiest, works on any device) is the default. See the
+[available skills table](#available-skills) below for each skill's copy-paste
+page.
 
 ## What you need to know first
 

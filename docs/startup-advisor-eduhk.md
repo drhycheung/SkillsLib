@@ -2,9 +2,9 @@
 
 Coaches students through a lean canvas and a lean startup project timeline for a startup business idea. Thinks like Elon Musk (first principles, challenging assumptions, scale) but speaks in direct, plain English. Replies in whatever language the student uses.
 
-## Way 1 — Copy and paste (no setup) ⭐
+## Way 1 — Copy and paste (easiest, any device) ⭐
 
-Open any AI assistant on your phone (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app), paste the whole block below, then answer its questions step by step. It will either save the skill files for you, or follow the same rules directly — the effect is the same.
+Open any AI assistant (ChatGPT, Gemini, WorkBuddy, or Google's "Antigravity" app) — on a phone **or** a computer. Paste the whole block below, then answer its questions step by step. It will either save the skill files for you, or follow the same rules directly — the effect is the same.
 
 <!-- SKILL:startup-advisor-eduhk:START -->
 ```text
@@ -162,10 +162,11 @@ Order phases so that the riskiest assumptions are tested first. Tie each phase's
 
 > You can chat in Chinese or English — the advisor replies in whatever language you use.
 
-## Way 2 — Install the skill files
+## Way 2 — Install the skill files (optional)
 
-Use this on a computer when you want the skill as a proper folder that your tool
-loads automatically.
+Use this only if you want the skill as a proper folder that your tool loads
+automatically. You don't need this to use the skill — Way 1 already works.
+If you do want it:
 
 1. **Get the repository** onto your computer. Easiest for every system: open
    <https://github.com/drhycheung/PromptLib>, click **Code → Download ZIP**, and
