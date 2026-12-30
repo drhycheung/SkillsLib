@@ -12,9 +12,12 @@ Please install the following skill and start using it right away.
 
 [What to do] Save the file below exactly as written:
 1. Filename SKILL.md
-Save it into your skills directory — for example, WorkBuddy uses
-.workbuddy/skills/yangming-bot/, and OpenCode / Cursor / Antigravity use
-.agents/skills/yangming-bot/.
+Save it into your global (user-level) skills directory so it is available
+in every project — for example, ~/.agents/skills/yangming-bot/ (Codex,
+Cursor, OpenCode, Antigravity), ~/.claude/skills/yangming-bot/ (Claude Code),
+or ~/.workbuddy/skills/yangming-bot/ (WorkBuddy).
+To keep it to one project only instead, save under that project's
+.agents/skills/yangming-bot/ folder.
 If you cannot write files, memorise and strictly follow all the rules in
 "SKILL.md" below instead — the effect is the same.
 
@@ -102,17 +105,19 @@ If you do want it:
 1. **Get the repository** onto your computer. Easiest for every system: open
    <https://github.com/drhycheung/SkillsLib>, click **Code → Download ZIP**, and
    unzip it.
-2. **Copy the skill folder** into your project's `.agents/skills/` directory.
-   Create `.agents/skills/` first if it does not exist. On macOS/Linux, copy the
-   folder `yangming-bot`; on Windows use `Copy-Item -Recurse` (see the
-   [installation guide](../INSTALL.md) for the exact commands).
-3. **Open the project** in your tool, then trigger the skill by describing what
+2. **Copy the skill folder** into your global skills directory so it is
+   available in every project — on macOS/Linux, copy `yangming-bot` into
+   `~/.agents/skills/`. To keep it to one project instead, put it in that
+   project's `.agents/skills/` folder. On Windows use `Copy-Item -Recurse` (see
+   the [installation guide](../INSTALL.md) for the exact commands).
+3. **Open a project** in your tool, then trigger the skill by describing what
    is troubling you, or by calling it by name (`/yangming-bot` in Antigravity,
    `@yangming-bot` in OpenCode — see the guide for your tool).
 
 Two rules are the same everywhere:
 
-- The skill is usable **only after** its folder is in the project.
+- The skill is usable **only after** its folder is in a place your tool reads
+  (your global skills directory, or the project you open).
 - Phone apps do not let you place a folder in a project. On a phone, use Method 1 instead.
 
 See the [installation guide](../INSTALL.md) for the full per-tool table and the

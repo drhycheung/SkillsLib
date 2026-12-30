@@ -11,13 +11,12 @@ finds it automatically.
 
 A skill can live in **one of two places**:
 
-- **Project-level** — inside a `.agents/skills/` folder in one of your projects.
-  This is the route the steps below use by default. It travels with the project
-  (e.g. when you share or clone a repo), so a whole team gets the same skills.
 - **User-level (global)** — inside a `~/.agents/skills/` folder in your home
-  directory. This makes the skill available in *every* project on this machine,
-  with no project folder needed. See
-  [Step 2](#step-2---choose-project-level-or-global).
+  directory. This is the default route in the steps below: it makes the skill
+  available in *every* project on this machine, with no project folder needed.
+- **Project-level** — inside a `.agents/skills/` folder in one of your projects.
+  It travels with the project (e.g. when you share or clone a repo), so a whole
+  team gets the same skills. Use this only if you want that.
 
 This repository stores its skills under `.agents/skills/<skill-name>/`.
 
@@ -51,7 +50,7 @@ git clone https://github.com/drhycheung/SkillsLib.git
 
 This creates a `SkillsLib/` folder with the same contents.
 
-## Step 2 — Choose project-level or global
+## Step 2 — Choose global or project-level
 
 The goal is to place the skill folder where your tool will find it. There are two
 ways, and you only need **one**.
@@ -59,43 +58,11 @@ ways, and you only need **one**.
 > **`your-project` is just a placeholder**, not a folder you have to create
 > specially — it means whatever directory you open in your AI tool.
 
-### Option A — Project-level (default, travels with the repo)
-
-Put the skill into a project so it is committed alongside that project and shared
-with anyone who clones it.
-
-**A1. Drag and drop (every system)**
-
-In your file manager, drag the skill folder (e.g. `startup-advisor-eduhk`) into
-your project's `.agents/skills/` folder. Create the `.agents/skills/` folder
-first if it does not exist.
-
-**A2. Command line**
-
-The commands differ between systems:
-
-**macOS / Linux:**
-
-```bash
-mkdir -p your-project/.agents/skills
-cp -r SkillsLib/.agents/skills/startup-advisor-eduhk your-project/.agents/skills/
-```
-
-**Windows (PowerShell) — do not use `cp` or `mkdir -p`, those are Unix commands:**
-
-```powershell
-New-Item -ItemType Directory -Force -Path "your-project\.agents\skills" | Out-Null
-Copy-Item -Recurse "SkillsLib\.agents\skills\startup-advisor-eduhk" "your-project\.agents\skills\"
-```
-
-If you used **Option A — Download ZIP**, replace `SkillsLib/` with the unzipped
-folder name (e.g. `SkillsLib-main/`).
-
-### Option B — Global (this machine only, no project needed)
+### Option A — Global (default, available in every project)
 
 Put the skill in your home directory so it works in every project on this
-machine. The folder is `~/.agents/skills/` (that is a hidden folder, `.agents`,
-right inside your home directory).
+machine, with no project folder needed. The folder is `~/.agents/skills/` (that
+is a hidden folder, `.agents`, right inside your home directory).
 
 **macOS / Linux:**
 
@@ -116,6 +83,38 @@ Copy-Item -Recurse "SkillsLib\.agents\skills\startup-advisor-eduhk" "$HOME\.agen
 > `~/.claude/skills/`; WorkBuddy uses `~/.workbuddy/skills/`. If you use one of
 > those, copy into its folder instead (or into both). See the table in
 > [Tool differences](#tool-differences) for the exact per-tool paths.
+
+### Option B — Project-level (optional, travels with the repo)
+
+Use this if you want the skill committed alongside a specific project and shared
+with anyone who clones that project.
+
+**B1. Drag and drop (every system)**
+
+In your file manager, drag the skill folder (e.g. `startup-advisor-eduhk`) into
+your project's `.agents/skills/` folder. Create the `.agents/skills/` folder
+first if it does not exist.
+
+**B2. Command line**
+
+The commands differ between systems:
+
+**macOS / Linux:**
+
+```bash
+mkdir -p your-project/.agents/skills
+cp -r SkillsLib/.agents/skills/startup-advisor-eduhk your-project/.agents/skills/
+```
+
+**Windows (PowerShell) — do not use `cp` or `mkdir -p`, those are Unix commands:**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "your-project\.agents\skills" | Out-Null
+Copy-Item -Recurse "SkillsLib\.agents\skills\startup-advisor-eduhk" "your-project\.agents\skills\"
+```
+
+If you used **Option A — Download ZIP**, replace `SkillsLib/` with the unzipped
+folder name (e.g. `SkillsLib-main/`).
 
 ## Step 3 — Open the project and trigger the skill
 

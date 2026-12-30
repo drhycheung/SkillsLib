@@ -16,7 +16,7 @@ files yourself.
 | Method | Who it's for | What you do |
 |---|---|---|
 | **1. Copy & paste** (default) | Everyone, any device | Paste one block. The agent installs the skill for you, or follows the rules directly if it cannot write files. |
-| **2. Install the files** (optional) | Anyone who wants to place the files themselves | Copy the skill folder into a project — see [INSTALL.md](INSTALL.md). |
+| **2. Install the files** (optional) | Anyone who wants to place the files themselves | Copy the skill folder into your global skills directory (`~/.agents/skills/`), or a project if you prefer — see [INSTALL.md](INSTALL.md). |
 
 Each skill's copy-paste block is on its own page in [`skills/`](skills/), linked
 from the [Available Skills](#available-skills) table below.
