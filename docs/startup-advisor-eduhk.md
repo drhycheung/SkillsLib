@@ -164,22 +164,28 @@ Order phases so that the riskiest assumptions are tested first. Tie each phase's
 
 ## Way 2 — Install the skill files
 
-Use this when you are on a computer and want the skill as a proper skill file that loads automatically.
+Use this on a computer when you want the skill as a proper folder that your tool
+loads automatically.
 
-1. Copy the whole `startup-advisor-eduhk` folder from this repository:
-   ```bash
-   mkdir -p your-project/.agents/skills
-   cp -r .agents/skills/startup-advisor-eduhk your-project/.agents/skills/
-   ```
-2. Open that project in your tool. The tool discovers the skill folder.
-3. Trigger it by describing your business idea, or call it by the name syntax your tool uses.
+1. **Get the repository** onto your computer. Easiest for every system: open
+   <https://github.com/drhycheung/PromptLib>, click **Code → Download ZIP**, and
+   unzip it.
+2. **Copy the skill folder** into your project's `.agents/skills/` directory.
+   Create `.agents/skills/` first if it does not exist. On macOS/Linux, copy the
+   folder `startup-advisor-eduhk`; on Windows use `Copy-Item -Recurse` (see the
+   [installation guide](../INSTALL.md) for the exact commands).
+3. **Open the project** in your tool, then trigger the skill by describing your
+   business idea or by calling it by name (`/startup-advisor-eduhk` in
+   Antigravity, `@startup-advisor-eduhk` in OpenCode — see the guide for your
+   tool).
 
-The exact steps differ slightly per tool — which folder it reads and how you
-call a skill by name. See the [installation guide](../INSTALL.md) for the
-per-tool table. Two rules are the same everywhere:
+Two rules are the same everywhere:
 
 - The skill is usable **only after** its folder is in the project.
-- Phone apps do not let you place a folder in a project and run it there. On a phone, use Way 1 instead.
+- Phone apps do not let you place a folder in a project. On a phone, use Way 1 instead.
+
+See the [installation guide](../INSTALL.md) for the full per-tool table and the
+Windows commands.
 
 ## Source files
 

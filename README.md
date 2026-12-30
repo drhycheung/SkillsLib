@@ -16,7 +16,7 @@ Two ways, depending on what you have:
 | **1. Copy & paste** | Students, anyone on a phone | Open any AI assistant and paste one block — no files, no setup. |
 | **2. Install the files** | Anyone on a computer | Copy a skill folder into your project so the tool loads it automatically. |
 
-**Way 1 — Copy & paste (no setup):** each skill has its own page with a ready-to-paste block. See the [Available Skills](#-available-skills) table for the link.
+**Way 1 — Copy & paste (no setup):** each skill has its own page with a ready-to-paste block. See the [Available Skills](#available-skills) table below for the link.
 
 **Way 2 — Install the files:** see [INSTALL.md](INSTALL.md) for step-by-step instructions.
 

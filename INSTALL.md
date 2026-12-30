@@ -1,95 +1,113 @@
-# 📦 Installing Agent Skills from PromptLib
+# 📦 Installing an Agent Skill from PromptLib
 
-This guide covers **Way 2** — installing a skill as a proper file so your AI
-assistant loads it automatically. If you just want to try a skill on your phone
-without any setup, use the **copy-paste** page for that skill instead (see the
+This is **Way 2** — installing a skill as a folder so your AI assistant loads it
+automatically. If you are on a phone or just want to try a skill without any
+setup, use the **copy-paste** page for that skill instead (see the
 [available skills table](#available-skills) below).
 
-## What are Agent Skills?
+## What you need to know first
 
-Agent Skills are structured, reusable prompts that define specific capabilities
-for AI assistants. They follow the [Agent Skills specification](https://agentskills.io/specification)
-and work with any compatible tool.
+A **skill** is just a folder containing a `SKILL.md` file (and sometimes a
+`references/` folder). Put that folder into your project, and your AI tool finds
+it automatically.
 
-Each skill is a folder containing:
+This repository stores its skills under `.agents/skills/<skill-name>/`.
 
-- `SKILL.md` — the main skill definition with frontmatter metadata
-- `references/` — optional supporting documents (templates, guides, examples)
+Two terms used below:
 
-This repository stores its skills under `.agents/skills/<skill-name>/`, which is
-the cross-tool standard location. Most tools read it directly or with a simple
-symlink.
+- **your-project** — a placeholder for *your own project folder*: the folder you
+  open in your AI tool. When you see `your-project` in a command, replace it with
+  the real path to that folder.
+- **the skill folder** — e.g. `.agents/skills/startup-advisor-eduhk/`, the folder
+  inside this repository that holds one skill.
 
-## Install a skill into your project
+## Step 1 — Get the skill onto your computer
 
-### Option 1 — Clone the whole repository
+Pick **one** of these. Option A needs no commands and works on every system.
+
+### Option A — Download the repository (no commands needed)
+
+1. Open the repository page: <https://github.com/drhycheung/PromptLib>
+2. Click the green **Code** button, then **Download ZIP**.
+3. Unzip the file. You get a folder named `PromptLib-main/` (or similar) that
+   contains `.agents/skills/`.
+
+This is the easiest option on Windows and on phones/tablets that have a file
+manager.
+
+### Option B — Clone with Git (for developers who already have Git)
 
 ```bash
 git clone https://github.com/drhycheung/PromptLib.git
-cd PromptLib
 ```
 
-Open the repository in your tool, or copy the skill folder you want elsewhere.
+This creates a `PromptLib/` folder with the same contents.
 
-### Option 2 — Copy one skill folder
+## Step 2 — Put the skill folder into your project
+
+The goal is the same on every system: copy the skill folder so that
+`your-project/.agents/skills/startup-advisor-eduhk/` exists.
+
+### Option A — Drag and drop (every system)
+
+In your file manager, drag the skill folder (e.g. `startup-advisor-eduhk`) into
+your project's `.agents/skills/` folder. Create the `.agents/skills/` folder
+first if it does not exist.
+
+### Option B — Command line
+
+The commands differ between systems:
+
+**macOS / Linux:**
 
 ```bash
 mkdir -p your-project/.agents/skills
-cp -r PromptLib/.agents/skills/lesson-design your-project/.agents/skills/
+cp -r PromptLib/.agents/skills/startup-advisor-eduhk your-project/.agents/skills/
 ```
 
-### Option 3 — Git submodule (teams)
+**Windows (PowerShell) — do not use `cp` or `mkdir -p`, those are Unix commands:**
 
-```bash
-cd your-project
-git submodule add https://github.com/drhycheung/PromptLib.git skills/PromptLib
-mkdir -p .agents/skills
-ln -s ../skills/PromptLib/.agents/skills/lesson-design .agents/skills/lesson-design
-git add .gitmodules skills/ .agents/skills/lesson-design
-git commit -m "Add PromptLib lesson-design skill as submodule"
+```powershell
+New-Item -ItemType Directory -Force -Path "your-project\.agents\skills" | Out-Null
+Copy-Item -Recurse "PromptLib\.agents\skills\startup-advisor-eduhk" "your-project\.agents\skills\"
 ```
 
-Update later:
-```bash
-git submodule update --remote skills/PromptLib
-```
+If you used **Option A — Download ZIP**, replace `PromptLib/` with the unzipped
+folder name (e.g. `PromptLib-main/`).
 
-## How to trigger the skill
+## Step 3 — Open the project and trigger the skill
+
+1. Open `your-project` in your AI tool.
+2. Trigger the skill by **describing your task** in your own words, or by
+   **calling it by name** using your tool's syntax (table below).
 
 A skill is usable **only after** its folder is in the project — this is the same
-for every tool. Once it is installed, trigger it in one of two ways:
-
-- describe your task in your own words, and the tool loads the matching skill; or
-- call it by name, using the syntax your tool uses (see the table below).
+for every tool.
 
 ## Tool differences
 
-The skill format and the "install before use" rule are identical across tools.
-What genuinely differs is (**a**) which directory the tool reads and (**b**) how
-you call a skill by name:
+The folder format is identical across tools. Only two things differ: **which
+directory the tool reads**, and **how you call a skill by name**.
 
-| Tool | Reads (project-level) | Call by name | Notes |
-|---|---|---|---|
-| **Antigravity** | `.agents/skills/` | `/name` | Phone/web remote environment loads repo skills, uploaded skills, or the paired computer's skills; you cannot edit `SKILL.md` on the phone. |
-| **Cursor (Grok Build)** | `.agents/skills/` or `.cursor/skills/` | `/name` (via `/` menu) | Personal scope: `~/.agents/skills/` or `~/.cursor/skills/`. |
-| **OpenCode** | `.opencode/skills/` (also reads `.agents/skills/`) | `@name` (not `/`) | v2 auto-compat with `.agents/skills/` and `.claude/skills/`. |
-| **Claude Code** | `.claude/skills/` | `/name` | Symlink to `.agents/skills/` to share one copy. |
-| **OpenAI Codex** | `.agents/skills/` | `$name` / `/skills` | Matches `.agents/skills/` by default. |
-| **WorkBuddy** | `.workbuddy/skills/` (desktop) | skills panel + natural language | Phone app reads skills from the connected computer with the same account. |
+| Tool | Project-level folder it reads | Call by name |
+|---|---|---|
+| **Antigravity** | `.agents/skills/` | `/name` |
+| **Cursor (Grok Build)** | `.agents/skills/` or `.cursor/skills/` | `/name` |
+| **OpenCode** | `.opencode/skills/` (also reads `.agents/skills/`) | `@name` |
+| **Claude Code** | `.claude/skills/` | `/name` |
+| **OpenAI Codex** | `.agents/skills/` | `$name` |
+| **WorkBuddy** | `.workbuddy/skills/` (desktop) | skills panel + natural language |
 
-If your tool is not listed, it supports the
-[Agent Skills specification](https://agentskills.io/clients): put the folder in
-`.agents/skills/<skill-name>/` and check that tool's docs for its trigger syntax.
+Notes:
 
-### Getting the skill installed (per tool)
-
-- **Antigravity (Desktop/IDE)** — open the repo; `.agents/skills/` is discovered,
-  then type `/skill-name`.
-- **Cursor / OpenCode / Claude Code / Codex** — place `.agents/skills/` (or the
-  tool's native folder) in the project, open it, then call by name or describe
-  the task.
-- **WorkBuddy** — import the folder into the desktop app's skills directory
-  (`.workbuddy/skills/`), then connect your phone with the same account.
+- **Antigravity phone/web app** — you cannot place a folder into a project from
+  the phone. Use the copy-paste page instead.
+- **WorkBuddy phone app** — reads the skills installed on the connected computer:
+  install on the desktop, then connect the phone with the same account.
+- **Not listed** — any tool that follows the
+  [Agent Skills specification](https://agentskills.io/clients) can read these
+  folders; place the folder in `.agents/skills/<skill-name>/` and check that
+  tool's docs for its trigger syntax.
 
 ## Available skills
 
@@ -101,12 +119,12 @@ If your tool is not listed, it supports the
 ## Verifying the install
 
 ```bash
-ls -la .agents/skills/lesson-design/
+ls -la .agents/skills/startup-advisor-eduhk/
 # SKILL.md
 # references/
 ```
 
-The `SKILL.md` file includes YAML frontmatter (name, description, version),
+The `SKILL.md` file contains YAML frontmatter (name, description, version),
 usage instructions, a step-by-step workflow, a quality checklist, and boundaries.
 
 ## Troubleshooting
