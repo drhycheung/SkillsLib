@@ -172,18 +172,14 @@ Use this when you are on a computer and want the skill as a proper skill file th
    cp -r .agents/skills/startup-advisor-eduhk your-project/.agents/skills/
    ```
 2. Open that project in your tool. The tool discovers the skill folder.
-3. Trigger it by describing your business idea, or type `/startup-advisor-eduhk` (in tools that support slash commands).
+3. Trigger it by describing your business idea, or call it by the name syntax your tool uses.
 
-Rules that apply to every AI agent:
+The exact steps differ slightly per tool — which folder it reads and how you
+call a skill by name. See the [installation guide](../INSTALL.md) for the
+per-tool table. Two rules are the same everywhere:
 
-- The skill is usable **only after** its folder is in the project. Typing `/skill-name` before installing the folder will not find it.
+- The skill is usable **only after** its folder is in the project.
 - Phone apps do not let you place a folder in a project and run it there. On a phone, use Way 1 instead.
-
-Differences per tool:
-
-- **Antigravity**: the Desktop/IDE reads `.agents/skills/` from the workspace you open, and turns each skill into a `/skill-name` command.
-- **WorkBuddy**: the phone app reads the skills installed on the connected computer. Install the folder on the computer, then connect your phone with the same account.
-- **OpenCode / Cursor / other tools**: follow the same folder placement; each auto-discovers `.agents/skills/`.
 
 ## Source files
 

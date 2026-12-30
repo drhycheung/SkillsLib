@@ -16,10 +16,11 @@ Each skill is a folder containing:
 - `SKILL.md` — the main skill definition with frontmatter metadata
 - `references/` — optional supporting documents (templates, guides, examples)
 
-## Install a skill into your project
+This repository stores its skills under `.agents/skills/<skill-name>/`, which is
+the cross-tool standard location. Most tools read it directly or with a simple
+symlink.
 
-All tools read skills from `.agents/skills/<skill-name>/` in your project root.
-Three options to get the folder there:
+## Install a skill into your project
 
 ### Option 1 — Clone the whole repository
 
@@ -28,12 +29,11 @@ git clone https://github.com/drhycheung/PromptLib.git
 cd PromptLib
 ```
 
-Open the repository (or copy the folders you want) in your tool.
+Open the repository in your tool, or copy the skill folder you want elsewhere.
 
 ### Option 2 — Copy one skill folder
 
 ```bash
-# Choose the skill you want and copy its folder
 mkdir -p your-project/.agents/skills
 cp -r PromptLib/.agents/skills/lesson-design your-project/.agents/skills/
 ```
@@ -56,49 +56,40 @@ git submodule update --remote skills/PromptLib
 
 ## How to trigger the skill
 
-Once the folder is in your project, open the project in your tool and either:
+A skill is usable **only after** its folder is in the project — this is the same
+for every tool. Once it is installed, trigger it in one of two ways:
 
 - describe your task in your own words, and the tool loads the matching skill; or
-- type `/skill-name` (in tools that support slash commands, e.g. Antigravity).
+- call it by name, using the syntax your tool uses (see the table below).
 
-The skill is usable **only after** its folder is in the project — regardless of
-the tool. Typing `/skill-name` before installing the folder will not find it.
+## Tool differences
 
-## Tool-specific notes
+The skill format and the "install before use" rule are identical across tools.
+What genuinely differs is (**a**) which directory the tool reads and (**b**) how
+you call a skill by name:
 
-### OpenCode
+| Tool | Reads (project-level) | Call by name | Notes |
+|---|---|---|---|
+| **Antigravity** | `.agents/skills/` | `/name` | Phone/web remote environment loads repo skills, uploaded skills, or the paired computer's skills; you cannot edit `SKILL.md` on the phone. |
+| **Cursor (Grok Build)** | `.agents/skills/` or `.cursor/skills/` | `/name` (via `/` menu) | Personal scope: `~/.agents/skills/` or `~/.cursor/skills/`. |
+| **OpenCode** | `.opencode/skills/` (also reads `.agents/skills/`) | `@name` (not `/`) | v2 auto-compat with `.agents/skills/` and `.claude/skills/`. |
+| **Claude Code** | `.claude/skills/` | `/name` | Symlink to `.agents/skills/` to share one copy. |
+| **OpenAI Codex** | `.agents/skills/` | `$name` / `/skills` | Matches `.agents/skills/` by default. |
+| **WorkBuddy** | `.workbuddy/skills/` (desktop) | skills panel + natural language | Phone app reads skills from the connected computer with the same account. |
 
-Install from [opencode.ai](https://opencode.ai/docs/installation), place the
-`.agents/skills/` folder in your project root, then:
+If your tool is not listed, it supports the
+[Agent Skills specification](https://agentskills.io/clients): put the folder in
+`.agents/skills/<skill-name>/` and check that tool's docs for its trigger syntax.
 
-```bash
-cd your-project
-opencode
-```
+### Getting the skill installed (per tool)
 
-Make a relevant request and OpenCode loads the matching skill automatically.
-
-### Cursor
-
-Install from [cursor.sh](https://cursor.sh), place `.agents/skills/` in your
-project root, enable Agent Skills support in Cursor settings, then make a
-relevant request.
-
-### Antigravity (Google)
-
-Antigravity reads `.agents/skills/` from the workspace you open. As with the
-other tools, the skill is available only after the folder is in the project.
-On the phone app, use the copy-paste page for a skill instead.
-
-### WorkBuddy
-
-Install the skill folder into the skills directory on the desktop app, then
-connect your phone with the same account if you want to use it from the phone.
-
-### Other tools
-
-Any tool that supports the [Agent Skills specification](https://agentskills.io/clients)
-can read these skills. Check your tool's documentation for the exact location.
+- **Antigravity (Desktop/IDE)** — open the repo; `.agents/skills/` is discovered,
+  then type `/skill-name`.
+- **Cursor / OpenCode / Claude Code / Codex** — place `.agents/skills/` (or the
+  tool's native folder) in the project, open it, then call by name or describe
+  the task.
+- **WorkBuddy** — import the folder into the desktop app's skills directory
+  (`.workbuddy/skills/`), then connect your phone with the same account.
 
 ## Available skills
 
