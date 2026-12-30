@@ -239,7 +239,7 @@ the assistant do it in Method 1. The end result is the same.
 If you do want it:
 
 1. **Get the repository** onto your computer. Easiest for every system: open
-   <https://github.com/drhycheung/PromptLib>, click **Code → Download ZIP**, and
+   <https://github.com/drhycheung/SkillsLib>, click **Code → Download ZIP**, and
    unzip it.
 2. **Copy the skill folder** into your project's `.agents/skills/` directory.
    Create `.agents/skills/` first if it does not exist. On macOS/Linux, copy the

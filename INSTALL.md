@@ -1,4 +1,4 @@
-# 📦 Installing an Agent Skill from PromptLib
+# 📦 Installing an Agent Skill from SkillsLib
 
 This is **Method 2** — the manual route: you place the skill files yourself, instead
 of letting the assistant install them in Method 1. Most people don't need this.
@@ -27,9 +27,9 @@ Pick **one** of these. Option A needs no commands and works on every system.
 
 ### Option A — Download the repository (no commands needed)
 
-1. Open the repository page: <https://github.com/drhycheung/PromptLib>
+1. Open the repository page: <https://github.com/drhycheung/SkillsLib>
 2. Click the green **Code** button, then **Download ZIP**.
-3. Unzip the file. You get a folder named `PromptLib-main/` (or similar) that
+3. Unzip the file. You get a folder named `SkillsLib-main/` (or similar) that
    contains `.agents/skills/`.
 
 This is the easiest option on Windows and on phones/tablets that have a file
@@ -38,10 +38,10 @@ manager.
 ### Option B — Clone with Git (for developers who already have Git)
 
 ```bash
-git clone https://github.com/drhycheung/PromptLib.git
+git clone https://github.com/drhycheung/SkillsLib.git
 ```
 
-This creates a `PromptLib/` folder with the same contents.
+This creates a `SkillsLib/` folder with the same contents.
 
 ## Step 2 — Put the skill folder into your project
 
@@ -62,18 +62,18 @@ The commands differ between systems:
 
 ```bash
 mkdir -p your-project/.agents/skills
-cp -r PromptLib/.agents/skills/startup-advisor-eduhk your-project/.agents/skills/
+cp -r SkillsLib/.agents/skills/startup-advisor-eduhk your-project/.agents/skills/
 ```
 
 **Windows (PowerShell) — do not use `cp` or `mkdir -p`, those are Unix commands:**
 
 ```powershell
 New-Item -ItemType Directory -Force -Path "your-project\.agents\skills" | Out-Null
-Copy-Item -Recurse "PromptLib\.agents\skills\startup-advisor-eduhk" "your-project\.agents\skills\"
+Copy-Item -Recurse "SkillsLib\.agents\skills\startup-advisor-eduhk" "your-project\.agents\skills\"
 ```
 
-If you used **Option A — Download ZIP**, replace `PromptLib/` with the unzipped
-folder name (e.g. `PromptLib-main/`).
+If you used **Option A — Download ZIP**, replace `SkillsLib/` with the unzipped
+folder name (e.g. `SkillsLib-main/`).
 
 ## Step 3 — Open the project and trigger the skill
 

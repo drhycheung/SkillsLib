@@ -1,4 +1,4 @@
-# 📚 PromptLib
+# 📚 SkillsLib
 
 A collection of education-oriented AI chatbot prompts and Agent Skills by Dr Cheung.
 
