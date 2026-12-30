@@ -38,12 +38,27 @@ A skill only works **after** it is installed (see above).
 
 ## ✨ Available Skills
 
+Skills are grouped under the same categories as the legacy prompts below; empty
+categories are omitted.
+
+### 🧑‍🏫 Teaching design & assessment
+
 | Skill | Purpose | Language | Files | Install page |
 |---|---|---|---|---|
 | 📝 LessonDesigner | Guided lesson design (LILOs → assessment → activities → plan) | Multilingual | [`.agents/skills/lesson-design/`](.agents/skills/lesson-design/) | [📋 install page](skills/lesson-design.skill.md) |
+| ❓ TestGen | ILO-aligned test question generation (MCQ + long questions) | English | [`.agents/skills/test-gen/`](.agents/skills/test-gen/) | [📋 install page](skills/test-gen.skill.md) |
+
+### 🎓 Tutoring & coaching
+
+| Skill | Purpose | Language | Files | Install page |
+|---|---|---|---|---|
 | 🚀 StartupAdvisorEdUHK | Lean canvas and timeline coaching for student startups | Multilingual | [`.agents/skills/startup-advisor-eduhk/`](.agents/skills/startup-advisor-eduhk/) | [📋 install page](skills/startup-advisor-eduhk.skill.md) |
 | 🏛️ MrSocrates | Socratic tutoring for active learning | Multilingual | [`.agents/skills/mr-socrates/`](.agents/skills/mr-socrates/) | [📋 install page](skills/mr-socrates.skill.md) |
-| ❓ TestGen | ILO-aligned test question generation (MCQ + long questions) | English | [`.agents/skills/test-gen/`](.agents/skills/test-gen/) | [📋 install page](skills/test-gen.skill.md) |
+
+### 🧘 Reflection & wellbeing
+
+| Skill | Purpose | Language | Files | Install page |
+|---|---|---|---|---|
 | 🪷 BigBuddha | Life advice through a Buddha persona | 中文 | [`.agents/skills/big-buddha/`](.agents/skills/big-buddha/) | [📋 install page](skills/big-buddha.skill.md) |
 | ☯️ YangmingBot | Life advice through a Wang Yangming persona | 中文 | [`.agents/skills/yangming-bot/`](.agents/skills/yangming-bot/) | [📋 install page](skills/yangming-bot.skill.md) |
 
