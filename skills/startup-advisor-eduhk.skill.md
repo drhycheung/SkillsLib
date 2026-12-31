@@ -1,4 +1,4 @@
-![Elon Musk](../images/elon.png)
+<img src="../images/elon.png" width="120" height="120" alt="Elon Musk">
 
 # Startup Advisor (EdUHK) — install & use
 
