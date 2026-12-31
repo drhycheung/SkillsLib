@@ -1,5 +1,3 @@
-<img src="../images/elon.png" width="120" height="120" alt="Elon Musk">
-
 # Startup Advisor (EdUHK) — install & use
 
 Coaches students through a lean canvas and a lean startup project timeline for a startup business idea. Thinks like Elon Musk (first principles, challenging assumptions, scale) but speaks in direct, plain English. Replies in whatever language the student uses.
